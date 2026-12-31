@@ -1,0 +1,37 @@
+{
+  "name": "English Classroom - Öğrenci Takip Sistemi",
+  "short_name": "English Classroom",
+  "description": "Öğrenci takip ve sınıf yönetim sistemi. Öğrenci ilerlemesini takip edin, müfredat yönetin ve ders programınızı organize edin.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#ff4747",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "lang": "tr",
+  "dir": "ltr",
+  "scope": "./"
+}

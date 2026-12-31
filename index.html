@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description"
+        content="English Classroom - Öğrenci takip ve sınıf yönetim sistemi. Öğrenci ilerlemesini takip edin, müfredat yönetin ve ders programınızı organize edin.">
+    <meta name="keywords" content="öğrenci takip, sınıf yönetimi, müfredat, ders programı, öğretmen araçları">
+    <meta name="theme-color" content="#ff4747">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="manifest.json">
+    <title>English Classroom - Öğrenci Takip Sistemi</title>
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha512-pnU17Y0qR5fo5oyWmlxHg/7wlUhRfnsjjuDmPzWm4e4xowQ/dj/soMhdcbaJLOWE068+EDY1wpMwtvU0dPZtdQ==" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-mobile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/fontawesome/icons.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="icon" href="logo-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h1>English Classroom</h1>
+            </div>
+
+            <nav class="main-nav" role="navigation" aria-label="Ana navigasyon">
+                <!-- Tracking Mode Menu -->
+                <div id="tracking-nav" class="nav-group">
+                    <button class="nav-item active" data-view="dashboard" onclick="app.ui.switchView('dashboard')"
+                        aria-label="Genel Bakış Sayfası">
+                        <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+                        <span>Genel Bakış</span>
+                    </button>
+                    <button class="nav-item" data-view="students" onclick="app.ui.switchView('students')"
+                        aria-label="Öğrenciler Sayfası">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+                        <span>Öğrenciler</span>
+                    </button>
+                    <button class="nav-item" data-view="curriculum" onclick="app.ui.switchView('curriculum')"
+                        aria-label="Müfredat Sayfası">
+                        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                        <span>Müfredat</span>
+                    </button>
+                    <button class="nav-item" data-view="notes" onclick="app.ui.switchView('notes')"
+                        aria-label="Notlar Sayfası">
+                        <i class="fa-solid fa-sticky-note" aria-hidden="true"></i>
+                        <span>Notlar</span>
+                    </button>
+                    <button class="nav-item" data-view="schedule" onclick="app.ui.switchView('schedule')"
+                        aria-label="Program Sayfası">
+                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                        <span>Program</span>
+                    </button>
+                    <button class="nav-item" data-view="financials" onclick="app.ui.switchView('financials')"
+                        aria-label="Finans Sayfası">
+                        <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+                        <span>Finans</span>
+                    </button>
+                    <button class="nav-item" data-view="settings" onclick="app.ui.switchView('settings')"
+                        aria-label="Ayarlar Sayfası">
+                        <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                        <span>Ayarlar</span>
+                    </button>
+                </div>
+
+                <!-- Classroom Mode Menu -->
+                <div id="classroom-nav" class="nav-group" style="display: none;">
+                    <button class="nav-item" data-view="classroom-dashboard"
+                        onclick="app.ui.switchView('classroom-dashboard')" aria-label="Sınıf Paneli">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <span>Panel</span>
+                    </button>
+                    <button class="nav-item" data-view="classes" onclick="app.ui.switchView('classes')"
+                        aria-label="Sınıflarım Sayfası">
+                        <i class="fa-solid fa-school" aria-hidden="true"></i>
+                        <span>Sınıflarım</span>
+                    </button>
+                    <button class="nav-item" data-view="random-picker" onclick="app.ui.switchView('random-picker')"
+                        aria-label="Sınıf Araçları Sayfası">
+                        <i class="fa-solid fa-shapes" aria-hidden="true"></i>
+                        <span>Sınıf Araçları</span>
+                    </button>
+                    <button class="nav-item" data-view="notes" onclick="app.ui.switchView('notes')"
+                        aria-label="Notlar Sayfası">
+                        <i class="fa-solid fa-sticky-note" aria-hidden="true"></i>
+                        <span>Notlar</span>
+                    </button>
+                    <button class="nav-item" data-view="classSchedule" onclick="app.ui.switchView('classSchedule')"
+                        aria-label="Program Sayfası">
+                        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                        <span>Program</span>
+                    </button>
+                </div>
+
+                <div class="mode-switcher-container">
+                    <button class="mode-switch-btn" onclick="app.ui.toggleMode()">
+                        <i class="fa-solid fa-repeat"></i>
+                        <span id="mode-text">Sınıf Moduna Geç</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="user-profile">
+                <div class="avatar">Ö</div>
+                <div class="info">
+                    <span class="name">Öğretmen</span>
+                    <span class="role">Yönetici</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" role="main">
+            <header class="top-bar">
+                <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Menüyü aç/kapat">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2 id="page-title">Genel Bakış</h2>
+            </header>
+
+            <div id="view-container" class="view-container" role="region" aria-live="polite" aria-label="Ana içerik">
+                <!-- Views will be injected here by JS -->
+            </div>
+        </main>
+
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="sidebar-overlay" onclick="app.ui.toggleSidebar()"></div>
+    </div>
+
+    <!-- Student Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Yeni Öğrenci Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('studentModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label>Öğrenci Adı Soyadı</label>
+                        <input type="text" name="name" required placeholder="Örn. Öğrenci 1">
+                    </div>
+                    <div class="form-group">
+                        <label>Yaş Grubu</label>
+                        <select name="ageGroup" required>
+                            <option value="kids">Çocuklar (6-9 Yaş)</option>
+                            <option value="teens">Gençler (10-14 Yaş)</option>
+                            <option value="young_adults">İleri Seviye (15+ Yaş)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Notlar</label>
+                        <textarea name="notes" placeholder="Öğrenci hakkında notlar..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unit Modal -->
+    <!-- Enhanced Unit Modal -->
+    <div id="unitModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header"
+                style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); padding: 1.5rem; border: none; align-items: flex-start;">
+                <div style="color: white;">
+                    <h3 style="margin: 0; font-size: 1.5rem; margin-bottom: 0.5rem;"><i
+                            class="fa-solid fa-layer-group"></i> Yeni Ünite</h3>
+                    <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">Müfredata yeni bir ünite ekleyin</p>
+                </div>
+                <button class="close-btn" onclick="app.ui.closeModal('unitModal')"
+                    style="color: white; opacity: 0.8; background: rgba(255,255,255,0.2); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 2rem;">
+                <form id="unitForm">
+                    <input type="hidden" name="group" id="modal-group-input">
+                    <div class="form-group">
+                        <label style="font-weight: 600; color: #374151; margin-bottom: 0.5rem; display: block;">Ünite
+                            Başlığı</label>
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-heading"
+                                style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #9ca3af;"></i>
+                            <input type="text" name="title" required placeholder="Örn: 1. Ünite - Tanışma"
+                                style="padding-left: 2.8rem; width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 1rem; transition: all 0.2s;">
+                        </div>
+                        <p style="font-size: 0.8rem; color: #6b7280; margin-top: 0.5rem;"><i
+                                class="fa-solid fa-circle-info"></i> Ünite sırasını belirtmek için numara
+                            kullanabilirsiniz.</p>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" style="padding: 1rem 2rem 2rem; border: none; display: flex; gap: 1rem;">
+                <button type="button" onclick="app.ui.closeModal('unitModal')"
+                    style="flex: 1; padding: 0.8rem; border: 1px solid #e5e7eb; background: white; color: #374151; border-radius: 8px; font-weight: 600; cursor: pointer;">İptal</button>
+                <button type="button"
+                    onclick="document.querySelector('#unitForm').dispatchEvent(new Event('submit', {cancelable: true, bubbles: true}))"
+                    style="flex: 1; padding: 0.8rem; background: #3b82f6; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);">Oluştur</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Word Management Modal -->
+    <div id="wordModal" class="modal">
+        <div class="modal-content modal-lg"
+            style="max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; border-radius: 16px;">
+            <div class="modal-header"
+                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 1.5rem; border: none; flex-shrink: 0;">
+                <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                    <div style="color: white;">
+                        <h3 id="word-modal-title" style="margin: 0; font-size: 1.4rem; font-weight: 700;">Ünite İçeriği
+                        </h3>
+                        <p style="margin: 5px 0 0; opacity: 0.9; font-size: 0.9rem;">Kelime ve konu başlıklarını yönetin
+                        </p>
+                    </div>
+                    <button class="close-btn" onclick="app.ui.closeModal('wordModal')"
+                        style="color: white; opacity: 0.8; background: rgba(255,255,255,0.2); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border:0; cursor:pointer;"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <div class="modal-body"
+                style="padding: 0; display: flex; flex-direction: column; overflow: hidden; background: #f9fafb;">
+                <!-- Add Word Section -->
+                <div id="add-word-form-container"
+                    style="background: white; padding: 1.5rem; border-bottom: 1px solid #e5e7eb; flex-shrink: 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); z-index: 10;">
+                    <form id="wordForm" onsubmit="event.preventDefault(); app.ui.addWordToUnit();"
+                        style="display: flex; flex-direction: column; gap: 1rem;">
+                        <input type="hidden" name="unitId" id="hidden-word-unit">
+                        <input type="hidden" name="group" id="hidden-word-group">
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="input-group">
+                                <label
+                                    style="font-size: 0.85rem; font-weight: 600; color: #374151; margin-bottom: 0.4rem; display: block;">Kelime
+                                    / Terim</label>
+                                <div style="position: relative;">
+                                    <i class="fa-solid fa-font"
+                                        style="position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 0.9rem;"></i>
+                                    <input type="text" id="word-term" name="term" required placeholder="Örn: Apple"
+                                        style="width: 100%; padding: 0.7rem 0.8rem 0.7rem 2.2rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem;">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label
+                                    style="font-size: 0.85rem; font-weight: 600; color: #374151; margin-bottom: 0.4rem; display: block;">Anlamı</label>
+                                <div style="position: relative;">
+                                    <i class="fa-solid fa-language"
+                                        style="position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 0.9rem;"></i>
+                                    <input type="text" id="word-translation" name="translation" required
+                                        placeholder="Örn: Elma"
+                                        style="width: 100%; padding: 0.7rem 0.8rem 0.7rem 2.2rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem;">
+                            <div style="flex: 1;">
+                                <div style="position: relative;">
+                                    <input type="text" id="word-hints" name="hints"
+                                        placeholder="İpuçları ekle (Virgülle ayırın...)"
+                                        style="width: 100%; padding: 0.7rem 1rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; background: #f9fafb;">
+                                </div>
+                            </div>
+                            <button type="submit"
+                                style="background: #10b981; color: white; border: none; padding: 0 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2); transition: all 0.2s;">
+                                <i class="fa-solid fa-plus-circle"></i> Ekle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Word List Section -->
+                <div style="flex: 1; overflow-y: auto; padding: 1.5rem;">
+                    <h4
+                        style="margin: 0 0 1rem 0; color: #6b7280; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+                        Eklenen Kelimeler</h4>
+                    <div id="wordList" class="word-list-grid" style="display: grid; gap: 0.8rem;">
+                        <!-- Words will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sample Word Display Modal -->
+    <div id="mebWordModal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header meb-modal-header">
+                <h3 id="meb-word-modal-title">Tema Kelimeleri</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('mebWordModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="meb-word-list-container" class="meb-word-list">
+                    <!-- Sample words will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Picker Modal -->
+    <div id="pickerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-dharmachakra"></i> Öğrenci Seçici</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('pickerModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <div class="form-group">
+                    <label>Sınıf Seçin</label>
+                    <select id="picker-class-select" onchange="app.ui.loadPickerStudents()">
+                        <option value="">Seçiniz...</option>
+                    </select>
+                </div>
+
+                <div id="picker-result"
+                    style="min-height: 150px; display: flex; align-items: center; justify-content: center; margin: 2rem 0;">
+                    <p style="color: var(--text-light);">Sınıf seçin ve çarkı çevirin</p>
+                </div>
+
+                <button id="spin-btn" onclick="app.ui.spinWheel()"
+                    style="display:none; width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; border-radius: var(--radius-md); font-weight: 700; font-size: 1.1rem; cursor: pointer; box-shadow: var(--shadow-md);">
+                    <i class="fa-solid fa-rotate"></i> Çarkı Çevir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-clipboard-user" style="color:var(--success)"></i> Yoklama Al</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('attendanceModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Sınıf Seçin</label>
+                    <select id="modal-att-class-select" onchange="app.ui.renderAttendanceList(this.value)">
+                        <option value="">Seçiniz...</option>
+                    </select>
+                </div>
+
+                <div id="modal-attendance-list" class="attendance-list-container">
+                    <!-- Students will be injected here -->
+                    <p class="empty-msg">Öğrenci listesini görmek için sınıf seçin.</p>
+                </div>
+
+                <div class="modal-footer" style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                    <button class="btn-primary" onclick="app.ui.saveModalAttendance()"
+                        style="background:var(--success); color:white; padding:0.8rem 1.5rem; border-radius:var(--radius-md); border:none; font-weight:600; cursor:pointer;">
+                        <i class="fa-solid fa-check"></i> Kaydet
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div id="noteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-note-sticky" style="color:#fbbf24;"></i> Yeni Not Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('noteModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="noteForm" onsubmit="event.preventDefault(); app.ui.saveNote();">
+                    <div class="form-group">
+                        <label>Not Başlığı</label>
+                        <input type="text" id="note-title" name="title" placeholder="Örn: Toplantı notları..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Not İçeriği</label>
+                        <textarea id="note-content" name="content" placeholder="Notunuzu buraya yazın..." rows="5"
+                            required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Not Rengi</label>
+                        <div class="color-picker" id="note-color-picker">
+                            <button type="button" class="color-option active" data-color="yellow"
+                                style="background:#fef3c7;" onclick="app.ui.selectNoteColor('yellow')"></button>
+                            <button type="button" class="color-option" data-color="green" style="background:#d1fae5;"
+                                onclick="app.ui.selectNoteColor('green')"></button>
+                            <button type="button" class="color-option" data-color="blue" style="background:#dbeafe;"
+                                onclick="app.ui.selectNoteColor('blue')"></button>
+                            <button type="button" class="color-option" data-color="pink" style="background:#fce7f3;"
+                                onclick="app.ui.selectNoteColor('pink')"></button>
+                            <button type="button" class="color-option" data-color="purple" style="background:#ede9fe;"
+                                onclick="app.ui.selectNoteColor('purple')"></button>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
+                        <button type="button" onclick="app.ui.closeModal('noteModal')"
+                            style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
+                        <button type="submit"
+                            style="flex:1; padding:0.8rem; background:var(--primary); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
+                                class="fa-solid fa-check"></i> Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Modal -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-calendar-plus" style="color:var(--primary);"></i> Ders Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('scheduleModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="scheduleForm" onsubmit="event.preventDefault(); app.ui.saveScheduleItem();">
+                    <div class="form-group">
+                        <label>Gün Seçin</label>
+                        <div class="day-selector" id="day-selector">
+                            <button type="button" class="day-btn" data-day="Pazartesi"
+                                onclick="app.ui.selectDay('Pazartesi')">Pzt</button>
+                            <button type="button" class="day-btn" data-day="Salı"
+                                onclick="app.ui.selectDay('Salı')">Sal</button>
+                            <button type="button" class="day-btn" data-day="Çarşamba"
+                                onclick="app.ui.selectDay('Çarşamba')">Çar</button>
+                            <button type="button" class="day-btn" data-day="Perşembe"
+                                onclick="app.ui.selectDay('Perşembe')">Per</button>
+                            <button type="button" class="day-btn" data-day="Cuma"
+                                onclick="app.ui.selectDay('Cuma')">Cum</button>
+                            <button type="button" class="day-btn" data-day="Cumartesi"
+                                onclick="app.ui.selectDay('Cumartesi')">Cmt</button>
+                            <button type="button" class="day-btn" data-day="Pazar"
+                                onclick="app.ui.selectDay('Pazar')">Paz</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Saat</label>
+                        <input type="time" id="schedule-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Öğrenci</label>
+                        <select id="schedule-student" required>
+                            <option value="">Öğrenci seçin...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ders Ücreti (₺)</label>
+                        <input type="number" id="schedule-price" placeholder="Örn: 500" min="0">
+                    </div>
+                    <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
+                        <button type="button" onclick="app.ui.closeModal('scheduleModal')"
+                            style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
+                        <button type="submit"
+                            style="flex:1; padding:0.8rem; background:var(--primary); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
+                                class="fa-solid fa-check"></i> Ekle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Class Schedule Modal (Sınıf Modu) -->
+    <div id="classScheduleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-calendar-plus" style="color:var(--success);"></i> Sınıf Dersi Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('classScheduleModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="classScheduleForm" onsubmit="event.preventDefault(); app.ui.saveClassScheduleItem();">
+                    <div class="form-group">
+                        <label>Gün Seçin</label>
+                        <div class="day-selector" id="class-day-selector">
+                            <button type="button" class="day-btn class-day" data-day="Pazartesi"
+                                onclick="app.ui.selectClassDay('Pazartesi')">Pzt</button>
+                            <button type="button" class="day-btn class-day" data-day="Salı"
+                                onclick="app.ui.selectClassDay('Salı')">Sal</button>
+                            <button type="button" class="day-btn class-day" data-day="Çarşamba"
+                                onclick="app.ui.selectClassDay('Çarşamba')">Çar</button>
+                            <button type="button" class="day-btn class-day" data-day="Perşembe"
+                                onclick="app.ui.selectClassDay('Perşembe')">Per</button>
+                            <button type="button" class="day-btn class-day" data-day="Cuma"
+                                onclick="app.ui.selectClassDay('Cuma')">Cum</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Saat</label>
+                        <input type="time" id="class-schedule-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Sınıf</label>
+                        <select id="class-schedule-class" required>
+                            <option value="">Sınıf seçin...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ders (Konu Başlığı)</label>
+                        <input type="text" id="class-schedule-subject" placeholder="Örn: Unit 3 - Animals" required>
+                    </div>
+                    <div class="form-group">
+                        <label>İşlenecek Konu (Opsiyonel)</label>
+                        <textarea id="class-schedule-topic" placeholder="Örn: Hayvan isimleri, Have got/Has got"
+                            rows="2"></textarea>
+                    </div>
+                    <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
+                        <button type="button" onclick="app.ui.closeModal('classScheduleModal')"
+                            style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
+                        <button type="submit"
+                            style="flex:1; padding:0.8rem; background:var(--success); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
+                                class="fa-solid fa-check"></i> Ekle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="transactionModalTitle">İşlem Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('transactionModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="transactionForm" onsubmit="event.preventDefault(); app.ui.saveTransaction();">
+                    <input type="hidden" id="transaction-type">
+                    <div class="form-group" id="student-select-group" style="display:none;">
+                        <label>Öğrenci (Opsiyonel)</label>
+                        <select id="transaction-student">
+                            <option value="">Öğrenci Seçin...</option>
+                        </select>
+                        <small style="color:var(--text-light); font-size:0.8rem;">Öğrenci seçerseniz bu işlem öğrenci
+                            profilinde de görünür.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Miktar (TL)</label>
+                        <input type="number" id="transaction-amount" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Açıklama</label>
+                        <input type="text" id="transaction-description" placeholder="Örn: Kitap Satışı, Ofis Kirası"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="transaction-category" required>
+                            <!-- Options populated via JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tarih</label>
+                        <input type="date" id="transaction-date" required>
+                    </div>
+                    <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
+                        <button type="button" onclick="app.ui.closeModal('transactionModal')"
+                            style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
+                        <button type="submit" id="transaction-submit-btn"
+                            style="flex:1; padding:0.8rem; background:var(--primary); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
+                                class="fa-solid fa-check"></i> Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data & Scripts -->
+    <!-- Report Card Template (Hidden) -->
+    <div id="report-card-template" class="report-card-template">
+        <div class="report-header">
+            <div class="report-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h1>English Classroom</h1>
+            </div>
+            <div class="report-date" id="report-date">—</div>
+        </div>
+
+        <div class="report-body">
+            <h2 class="report-student-name" id="report-student-name">Öğrenci 1</h2>
+            <div class="report-badge">Günün Özeti</div>
+
+            <div class="report-section highlight-section">
+                <h3><i class="fa-solid fa-star"></i> Bugün Ne Yaptık?</h3>
+                <p id="report-topic">Greeting (Tanışma) ünitesi işlendi.</p>
+            </div>
+
+            <div class="report-section">
+                <h3><i class="fa-solid fa-lightbulb"></i> Öğrenilen Kelimeler</h3>
+                <div class="report-words" id="report-words">
+                    <!-- Words will be injected here -->
+                </div>
+            </div>
+
+            <div class="report-section note-section" id="report-note-section">
+                <h3><i class="fa-solid fa-message"></i> Öğretmen Notu</h3>
+                <p id="report-note">Yeni kelimeleri doğru kullandı.</p>
+            </div>
+
+            <div class="report-footer">
+                <div class="progress-info">
+                    <span>Genel İlerleme:</span>
+                    <strong id="report-progress">%20</strong>
+                </div>
+                <div class="footer-msg">English Classroom</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Homework Modal -->
+    <div id="homeworkModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-clipboard-list" style="color:#f59e0b;"></i> Ödev Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('homeworkModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="homework-student-id">
+                <form id="homeworkForm" onsubmit="event.preventDefault(); app.ui.saveHomework();">
+                    <div class="form-group">
+                        <label>Ödev Başlığı *</label>
+                        <input type="text" id="homework-title" placeholder="Örn: Unit 3 Kelimelerini Ezberle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ödev Açıklaması</label>
+                        <textarea id="homework-description" rows="3"
+                            placeholder="Ödevin detayları, hangi sayfalar, ne yapılacak..."></textarea>
+                    </div>
+                    <div class="form-row" style="display:flex; gap:1rem;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Son Teslim Tarihi</label>
+                            <input type="date" id="homework-due-date">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Öncelik</label>
+                            <select id="homework-priority">
+                                <option value="normal">Normal</option>
+                                <option value="high">Yüksek</option>
+                                <option value="low">Düşük</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>İlgili Ünite/Tema (Opsiyonel)</label>
+                        <input type="text" id="homework-unit" placeholder="Örn: Animals, Greetings">
+                    </div>
+                    <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
+                        <button type="button" onclick="app.ui.closeModal('homeworkModal')"
+                            style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
+                        <button type="submit"
+                            style="flex:1; padding:0.8rem; background:#f59e0b; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
+                                class="fa-solid fa-check"></i> Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lesson Log Modal -->
+    <div id="lessonLogModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-book-open-reader" style="color:#3b82f6;"></i> Ders Kaydı Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('lessonLogModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="lesson-student-id">
+                <form id="lessonLogForm" onsubmit="event.preventDefault(); app.ui.saveLessonLog();">
+                    <div class="form-row" style="display:flex; gap:1rem;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Ders Tarihi *</label>
+                            <input type="date" id="lesson-date" required>
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Süre (dk) *</label>
+                            <input type="number" id="lesson-duration" value="45" min="15" max="180" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>İşlenen Konu/Ünite *</label>
+                        <input type="text" id="lesson-topic" placeholder="Örn: Unit 3 - Animals, Colors Review"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Öğrenilen Kelimeler</label>
+                        <input type="text" id="lesson-words" placeholder="Virgülle ayırın: cat, dog, bird, fish">
+                        <small style="color:var(--text-light);">Bu kelimeler otomatik olarak kelime kartlarına
+                            eklenebilir</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Yapılan Aktiviteler</label>
+                        <div class="activity-checkboxes"
+                            style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+                            <label class="checkbox-label"><input type="checkbox" value="speaking"> Konuşma</label>
+                            <label class="checkbox-label"><input type="checkbox" value="listening"> Dinleme</label>
+                            <label class="checkbox-label"><input type="checkbox" value="reading"> Okuma</label>
+                            <label class="checkbox-label"><input type="checkbox" value="writing"> Yazma</label>
+                            <label class="checkbox-label"><input type="checkbox" value="game"> Oyun</label>
+                            <label class="checkbox-label"><input type="checkbox" value="song"> Şarkı</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Ders Notları</label>
+                        <textarea id="lesson-notes" rows="3"
+                            placeholder="Öğrencinin performansı, dikkat edilecek noktalar..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Veliye Gönderilecek Not (Opsiyonel)</label>
+                        <textarea id="lesson-parent-note" rows="2"
+                            placeholder="Veliye iletilecek kısa özet..."></textarea>
+                    </div>
+                    <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
+                        <button type="button" onclick="app.ui.closeModal('lessonLogModal')"
+                            style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
+                        <button type="submit"
+                            style="flex:1; padding:0.8rem; background:#3b82f6; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
+                                class="fa-solid fa-check"></i> Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Material Modal -->
+    <div id="materialModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-folder-open" style="color:#8b5cf6;"></i> Materyal Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('materialModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="material-student-id">
+                <form id="materialForm" onsubmit="event.preventDefault(); app.ui.saveMaterial();">
+                    <div class="form-group">
+                        <label>Materyal Adı *</label>
+                        <input type="text" id="material-title" placeholder="Örn: Unit 3 Worksheet, Animal Flashcards"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Materyal Tipi *</label>
+                        <select id="material-type" required>
+                            <option value="worksheet">📄 Çalışma Kağıdı</option>
+                            <option value="video">🎬 Video</option>
+                            <option value="audio">🎧 Ses Kaydı</option>
+                            <option value="flashcards">🃏 Flashcard Seti</option>
+                            <option value="game">🎮 Oyun/Aktivite</option>
+                            <option value="book">📚 Kitap/Okuma</option>
+                            <option value="pdf">📑 PDF Döküman</option>
+                            <option value="link">🔗 Web Sitesi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Link/URL</label>
+                        <input type="url" id="material-url" placeholder="https://...">
+                        <small style="color:var(--text-light);">Google Drive, YouTube, web sitesi vb.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Açıklama</label>
+                        <textarea id="material-description" rows="2"
+                            placeholder="Materyalin içeriği ve nasıl kullanılacağı..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>İlgili Ünite</label>
+                        <input type="text" id="material-unit" placeholder="Örn: Unit 3, Greetings Theme">
+                    </div>
+                    <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
+                        <button type="button" onclick="app.ui.closeModal('materialModal')"
+                            style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
+                        <button type="submit"
+                            style="flex:1; padding:0.8rem; background:#8b5cf6; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
+                                class="fa-solid fa-check"></i> Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Modal -->
+    <div id="examModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-lines" style="color:#10b981;"></i> Deneme/Sınav Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('examModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="exam-student-id">
+                <form id="examForm" onsubmit="event.preventDefault(); app.ui.saveExam();">
+                    <div class="form-group">
+                        <label>Sınav Adı *</label>
+                        <input type="text" id="exam-title" placeholder="Örn: Unit 3 Quiz, Yarıyıl Sınavı" required>
+                    </div>
+                    <div class="form-row" style="display:flex; gap:1rem;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Tarih *</label>
+                            <input type="date" id="exam-date" required>
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Sınav Tipi</label>
+                            <select id="exam-type">
+                                <option value="quiz">Quiz</option>
+                                <option value="unit-test">Ünite Sınavı</option>
+                                <option value="midterm">Ara Sınav</option>
+                                <option value="final">Final</option>
+                                <option value="speaking">Speaking Test</option>
+                                <option value="listening">Listening Test</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row" style="display:flex; gap:1rem;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Toplam Soru</label>
+                            <input type="number" id="exam-total-questions" min="1" max="100" placeholder="20">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Doğru Sayısı</label>
+                            <input type="number" id="exam-correct-answers" min="0" max="100" placeholder="16">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Puan (%) *</label>
+                            <input type="number" id="exam-score" min="0" max="100" placeholder="80" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Zayıf Olduğu Konular</label>
+                        <input type="text" id="exam-weak-topics"
+                            placeholder="Virgülle ayırın: Vocabulary, Present Tense">
+                    </div>
+                    <div class="form-group">
+                        <label>Notlar</label>
+                        <textarea id="exam-notes" rows="2"
+                            placeholder="Sınav hakkında notlar, öğrencinin performansı..."></textarea>
+                    </div>
+                    <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
+                        <button type="button" onclick="app.ui.closeModal('examModal')"
+                            style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
+                        <button type="submit"
+                            style="flex:1; padding:0.8rem; background:#10b981; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
+                                class="fa-solid fa-check"></i> Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard Modal -->
+    <div id="flashcardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-clone" style="color:#ec4899;"></i> Kelime Kartı Ekle</h3>
+                <button class="close-btn" onclick="app.ui.closeModal('flashcardModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="flashcard-student-id">
+                <form id="flashcardForm" onsubmit="event.preventDefault(); app.ui.saveFlashcard();">
+                    <div class="form-group">
+                        <label>İngilizce Kelime *</label>
+                        <input type="text" id="flashcard-term" placeholder="Örn: cat" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Türkçe Anlamı *</label>
+                        <input type="text" id="flashcard-translation" placeholder="Örn: kedi" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Örnek Cümle (İngilizce)</label>
+                        <input type="text" id="flashcard-example" placeholder="Örn: I have a cat.">
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="flashcard-category">
+                            <option value="">Seçiniz...</option>
+                            <option value="animals">🐾 Hayvanlar</option>
+                            <option value="colors">🎨 Renkler</option>
+                            <option value="numbers">🔢 Sayılar</option>
+                            <option value="family">👨‍👩‍👧 Aile</option>
+                            <option value="food">🍎 Yiyecekler</option>
+                            <option value="body">🦵 Vücut</option>
+                            <option value="clothes">👕 Giysiler</option>
+                            <option value="school">📚 Okul</option>
+                            <option value="actions">🏃 Hareketler</option>
+                            <option value="other">📝 Diğer</option>
+                        </select>
+                    </div>
+                    <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
+                        <button type="button" onclick="app.ui.closeModal('flashcardModal')"
+                            style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
+                        <button type="submit"
+                            style="flex:1; padding:0.8rem; background:#ec4899; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
+                                class="fa-solid fa-check"></i> Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="curriculum.js"></script>
+
+    <!-- Application Modules -->
+    <script src="js/bootstrap.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/models.js"></script>
+    <script src="js/core/theme.js"></script>
+    <script src="js/core/notifications.js"></script>
+    <script src="js/core/security.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/ui/components.js"></script>
+    <script src="js/ui/ui.js"></script>
+
+    <!-- Views -->
+    <script src="js/views/widgets.js"></script>
+    <script src="js/views/dashboard.js"></script>
+    <script src="js/views/students.js"></script>
+    <script src="js/views/student-detail.js"></script>
+    <script src="js/views/curriculum.js"></script>
+    <script src="js/views/schedule.js"></script>
+    <script src="js/views/financials.js"></script>
+    <script src="js/views/notes.js"></script>
+    <script src="js/views/classroom.js"></script>
+    <script src="js/views/classroom-tools.js"></script>
+    <script src="js/views/settings.js"></script>
+
+    <!-- Main Initialization -->
+    <script src="app.js"></script>
+
+    <!-- Custom Prompt Modal -->
+    <div id="custom-prompt-modal" class="modal">
+        <div class="modal-content prompt-content">
+            <h3 id="prompt-title">Başlık</h3>
+            <p id="prompt-message" style="margin-bottom: 1rem; color: var(--text-secondary);">Mesaj</p>
+            <input type="text" id="prompt-input" class="modal-input" placeholder="...">
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="app.ui.closeCustomPrompt(null)">İptal</button>
+                <button class="btn-confirm" onclick="app.ui.confirmCustomPrompt()">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="custom-confirm-modal" class="modal">
+        <div class="modal-content prompt-content">
+            <h3 id="confirm-title" style="color:var(--primary);">Onay</h3>
+            <p id="confirm-message" style="margin-bottom: 1.5rem; color: #4b5563;">Bu işlemi yapmak istediğinize emin
+                misiniz?</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="app.ui.resolveCustomConfirm(false)">İptal</button>
+                <button class="btn-confirm" onclick="app.ui.resolveCustomConfirm(true)"
+                    style="background:#ef4444;">Evet, Eminim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lock Screen -->
+    <div id="lock-screen" class="lock-screen">
+        <div class="lock-content">
+            <div class="lock-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2>English Classroom</h2>
+            <p>Devam etmek için PIN girin</p>
+            <input type="password" id="pin-input" class="pin-input" maxlength="6" placeholder="••••">
+            <button onclick="app.security.unlock(document.getElementById('pin-input').value)" class="unlock-btn">
+                <i class="fa-solid fa-unlock"></i> Giriş
+            </button>
+        </div>
+    </div>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('[SW] Registered:', reg.scope))
+                    .catch(err => console.log('[SW] Registration failed:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
