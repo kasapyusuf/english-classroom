@@ -17,3 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.innerHTML = '<div style="padding:2rem; color:red;">Application Error: bootstrap.js failed to load.</div>';
     }
 });
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('[SW] Registered:', reg.scope))
+            .catch(err => console.log('[SW] Registration failed:', err));
+    });
+}

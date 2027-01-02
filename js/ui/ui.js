@@ -182,7 +182,7 @@ Object.assign(app.ui, {
     promptResolver: null,
     confirmResolver: null,
 
-    showCustomPrompt(title, message, defaultValue = '') {
+    showCustomPrompt(title, message, defaultValue = '', secret = false) {
         return new Promise((resolve) => {
             app.ui.promptResolver = resolve;
 
@@ -190,6 +190,8 @@ Object.assign(app.ui, {
             document.getElementById('prompt-message').textContent = message;
 
             const input = document.getElementById('prompt-input');
+            input.type = secret ? 'password' : 'text';
+            input.autocomplete = secret ? 'new-password' : 'off';
             input.value = defaultValue;
 
             app.ui.openModal('custom-prompt-modal');
@@ -204,6 +206,7 @@ Object.assign(app.ui, {
 
     confirmCustomPrompt() {
         const value = document.getElementById('prompt-input').value;
+        document.getElementById('prompt-input').value = '';
         if (app.ui.promptResolver) {
             app.ui.promptResolver(value);
             app.ui.promptResolver = null;
@@ -212,6 +215,7 @@ Object.assign(app.ui, {
     },
 
     closeCustomPrompt() {
+        document.getElementById('prompt-input').value = '';
         if (app.ui.promptResolver) {
             app.ui.promptResolver(null);
             app.ui.promptResolver = null;
@@ -853,7 +857,7 @@ Object.assign(app.ui, {
                     <span style="margin-left: 1rem; color: #6b7280;">${remaining} kart kaldı</span>
                 </div>
 
-                <div class="flashcard-display" onclick="app.ui.toggleFlashcardAnswer()" style="
+                <div class="flashcard-display" data-click="toggleFlashcardAnswer" style="
                     background: white;
                     padding: 3rem 2rem;
                     border-radius: var(--radius-lg);
@@ -880,7 +884,7 @@ Object.assign(app.ui, {
 
                 ${review.showAnswer ? `
                     <div style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: center;">
-                        <button onclick="app.ui.reviewCardResult(false)" style="
+                        <button data-click="markCardIncorrect" style="
                             flex: 1;
                             max-width: 200px;
                             padding: 1rem 2rem;
@@ -894,7 +898,7 @@ Object.assign(app.ui, {
                         ">
                             <i class="fa-solid fa-xmark"></i> Bilmedim
                         </button>
-                        <button onclick="app.ui.reviewCardResult(true)" style="
+                        <button data-click="markCardCorrect" style="
                             flex: 1;
                             max-width: 200px;
                             padding: 1rem 2rem;
@@ -911,7 +915,7 @@ Object.assign(app.ui, {
                     </div>
                 ` : ''}
 
-                <button onclick="app.data.currentStudentId = '${review.studentId}'; app.ui.activeStudentTab = 'flashcards'; app.render.studentProgress();" style="
+                <button data-click="showReview" data-click-args="${app.utils.escapeHtml(JSON.stringify([review.studentId]))}" style="
                     margin-top: 2rem;
                     background: none;
                     border: none;
@@ -1119,7 +1123,7 @@ Object.assign(app.ui, {
             const modalHtml = `
                 <div id="programAnalysisModal" class="modal">
                     <div class="modal-content" style="max-width: 800px;">
-                        <span class="close-modal" onclick="app.ui.closeModal()">&times;</span>
+                        <span class="close-modal" data-click="closeModalDefault">&times;</span>
                         <h3>Okul Öncesi Etkinlik Önerileri</h3>
                         <div id="programAnalysisBody"></div>
                     </div>

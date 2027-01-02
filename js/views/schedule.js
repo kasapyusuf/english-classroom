@@ -11,7 +11,7 @@ Object.assign(app.render, {
             <div class="schedule-page">
                 <div class="schedule-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
                     <h2>Haftalık Ders Programı</h2>
-                    <button onclick="app.ui.addSchedulePrompt()" style="background:var(--primary); color:white; border:none; padding:0.8rem 1.5rem; border-radius:8px; cursor:pointer; font-weight:600;">
+                    <button data-click="addSchedulePrompt" style="background:var(--primary); color:white; border:none; padding:0.8rem 1.5rem; border-radius:8px; cursor:pointer; font-weight:600;">
                         <i class="fa-solid fa-plus"></i> Ders Ekle
                     </button>
                 </div>
@@ -34,10 +34,10 @@ Object.assign(app.render, {
                                                     <span style="font-size:0.8rem; color:#6b7280;">${app.utils.escapeHtml(item.price)}₺</span>
                                                 </div>
                                                 <div style="display:flex; align-items:center; gap:5px;">
-                                                    <button onclick="app.models.togglePayment('${item.id}'); app.render.schedule();" style="border:none; background:none; cursor:pointer;" title="${item.isPaid ? 'Ödendi' : 'Ödenmedi'}">
+                                                    <button data-click="togglePayment" data-click-args="${app.utils.escapeHtml(JSON.stringify([item.id]))}" style="border:none; background:none; cursor:pointer;" title="${item.isPaid ? 'Ödendi' : 'Ödenmedi'}">
                                                         <i class="fa-solid fa-circle-check" style="font-size:1.2rem; color:${item.isPaid ? '#10b981' : '#d1d5db'}; transition: color 0.2s;"></i>
                                                     </button>
-                                                    <button onclick="app.models.deleteScheduleItem('${item.id}'); app.render.schedule();" style="border:none; background:none; cursor:pointer; color:#ef4444; opacity:0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.8">
+                                                    <button data-click="deleteScheduleItem" data-click-args="${app.utils.escapeHtml(JSON.stringify([item.id]))}" style="border:none; background:none; cursor:pointer; color:#ef4444; opacity:0.8; transition: opacity 0.2s;" data-mouseover="showControl" data-mouseout="softenControl">
                                                         <i class="fa-solid fa-trash"></i>
                                                     </button>
                                                 </div>
@@ -63,7 +63,7 @@ Object.assign(app.render, {
             <div class="schedule-page">
                 <div class="schedule-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
                     <h2>Haftalık Ders Programı</h2>
-                    <button onclick="app.ui.addClassSchedulePrompt()" style="background:var(--primary); color:white; border:none; padding:0.8rem 1.5rem; border-radius:8px; cursor:pointer; font-weight:600;">
+                    <button data-click="addClassSchedulePrompt" style="background:var(--primary); color:white; border:none; padding:0.8rem 1.5rem; border-radius:8px; cursor:pointer; font-weight:600;">
                         <i class="fa-solid fa-plus"></i> Ders Ekle
                     </button>
                 </div>
@@ -86,7 +86,7 @@ Object.assign(app.render, {
                                                     <span style="font-size:0.85rem; color:var(--primary); font-weight:500;">${app.utils.escapeHtml(item.subject || '')}</span>
                                                     ${item.topic ? `<span style="font-size:0.8rem; color:#6b7280;">${app.utils.escapeHtml(item.topic)}</span>` : ''}
                                                 </div>
-                                                <button onclick="app.models.deleteClassScheduleItem('${item.id}'); app.render.classSchedule();" style="border:none; background:none; cursor:pointer; color:#ef4444; opacity:0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.8">
+                                                <button data-click="deleteClassScheduleItem" data-click-args="${app.utils.escapeHtml(JSON.stringify([item.id]))}" style="border:none; background:none; cursor:pointer; color:#ef4444; opacity:0.8; transition: opacity 0.2s;" data-mouseover="showControl" data-mouseout="softenControl">
                                                     <i class="fa-solid fa-trash"></i>
                                                 </button>
                                             </div>

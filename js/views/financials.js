@@ -46,10 +46,10 @@ Object.assign(app.render, {
             <div class="financial-dashboard" style="max-width: 1000px; margin: 0 auto;">
                 <!-- Action Buttons -->
                 <div style="display:flex; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
-                    <button onclick="app.ui.addTransactionPrompt('income')" style="background:#16a34a; color:white; border:none; padding:0.8rem 1.5rem; border-radius:8px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+                    <button data-click="addTransactionPrompt" data-click-args="[&quot;income&quot;]" style="background:#16a34a; color:white; border:none; padding:0.8rem 1.5rem; border-radius:8px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
                         <i class="fa-solid fa-plus"></i> Gelir Ekle
                     </button>
-                    <button onclick="app.ui.addTransactionPrompt('expense')" style="background:#ef4444; color:white; border:none; padding:0.8rem 1.5rem; border-radius:8px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+                    <button data-click="addTransactionPrompt" data-click-args="[&quot;expense&quot;]" style="background:#ef4444; color:white; border:none; padding:0.8rem 1.5rem; border-radius:8px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
                         <i class="fa-solid fa-minus"></i> Gider Ekle
                     </button>
                 </div>
@@ -91,7 +91,7 @@ Object.assign(app.render, {
                                 </div>
                                 <div style="display:flex; align-items:center; gap:1rem;">
                                     <span style="font-weight:bold; color:${t.type === 'income' ? '#16a34a' : '#ef4444'};">${t.type === 'income' ? '+' : '-'}${app.utils.escapeHtml(t.amount.toLocaleString('tr-TR'))} ₺</span>
-                                    <button onclick="${t.isStudentPayment ? `app.models.deleteStudentPayment('${t.studentId}', '${t.id}')` : `app.models.deleteTransaction('${t.id}')`}; app.render.financials();" style="background:none; border:none; cursor:pointer; color:#9ca3af; padding:0.3rem;" title="Sil">
+                                    <button data-click="deletePayment" data-click-args="${app.utils.escapeHtml(JSON.stringify([t.isStudentPayment, t.studentId, t.id]))}" style="background:none; border:none; cursor:pointer; color:#9ca3af; padding:0.3rem;" title="Sil">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </div>

@@ -32,7 +32,7 @@ Object.assign(app.render.components, {
             student.ageGroup === 'teens' ? 'Genç' : 'Yetişkin';
 
         return `
-            <div class="student-card" onclick="app.data.currentStudentId = '${student.id}'; app.ui.switchView('student-progress')">
+            <div class="student-card" data-click="showStudentProgress" data-click-args="${app.utils.escapeHtml(JSON.stringify([student.id]))}">
                 <div class="student-header">
                     <div class="student-avatar">
                         ${app.utils.escapeHtml(avatarInitial)}
@@ -64,12 +64,12 @@ Object.assign(app.render.components, {
         return `
             <div class="unit-card">
                 <div class="unit-header">
-                    <h4 onclick="app.ui.openWordModal('${groupKey}', '${unit.id}')">${app.utils.escapeHtml(unit.title)}</h4>
-                    <button class="delete-unit-btn" onclick="app.models.deleteUnit('${groupKey}', '${unit.id}'); app.render.curriculum();">
+                    <h4 data-click="openWordModal" data-click-args="${app.utils.escapeHtml(JSON.stringify([groupKey, unit.id]))}">${app.utils.escapeHtml(unit.title)}</h4>
+                    <button class="delete-unit-btn" data-click="deleteUnit" data-click-args="${app.utils.escapeHtml(JSON.stringify([groupKey, unit.id]))}">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
-                <div class="unit-stats" onclick="app.ui.openWordModal('${groupKey}', '${unit.id}')">
+                <div class="unit-stats" data-click="openWordModal" data-click-args="${app.utils.escapeHtml(JSON.stringify([groupKey, unit.id]))}">
                     <span>${unit.words.length} kelime</span>
                     <i class="fa-solid fa-chevron-right"></i>
                 </div>

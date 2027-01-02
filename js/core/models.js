@@ -702,6 +702,7 @@ Object.assign(app.models, {
         let records;
         let date;
         try {
+            if (!file.size || file.size > 12 * 1024 * 1024) throw new Error('Invalid backup size');
             const backup = JSON.parse(await file.text());
             records = app.storage.readRecords(backup.data);
             date = new Date(backup.exportDate);

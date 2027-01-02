@@ -1,0 +1,2 @@
+# Keep upstream bytes unchanged on checkout for the SHA-512 integrity checks.
+vendor/**/*.min.js -text -whitespace

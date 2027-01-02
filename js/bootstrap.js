@@ -135,6 +135,7 @@ window.app = {
      */
     setupKeyboardShortcuts() {
         document.addEventListener('keydown', (e) => {
+            if (app.security?.isLocked) return;
             // Don't trigger if typing in input
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 

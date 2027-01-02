@@ -1,6 +1,6 @@
 // Only cache this app's public static files, including when hosted in a subdirectory.
 const PREFIX = 'english-classroom:' + self.registration.scope + ':';
-const CACHE_NAME = PREFIX + 'v1';
+const CACHE_NAME = PREFIX + 'privacy-2';
 const ASSETS = [
     './',
     './app.js',
@@ -12,6 +12,7 @@ const ASSETS = [
     './vendor/fontawesome/fa-solid-900.woff2',
     './vendor/fontawesome/icons.css',
     './index.html',
+    './vendor/chartjs/chart.umd.min.js',
     './js/bootstrap.js',
     './js/core/models.js',
     './js/core/notifications.js',
@@ -21,6 +22,7 @@ const ASSETS = [
     './js/core/utils.js',
     './js/ui/components.js',
     './js/ui/ui.js',
+    './js/ui/actions.js',
     './js/views/classroom-tools.js',
     './js/views/classroom.js',
     './js/views/curriculum.js',

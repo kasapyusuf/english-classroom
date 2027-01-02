@@ -25,11 +25,11 @@ Object.assign(app.render, {
                     </div>
                 </div>
                 <div class="profile-actions">
-                    <button class="action-btn danger" onclick="if(confirm('Öğrenciyi silmek istediğinize emin misiniz?')) { app.models.deleteStudent('${student.id}'); app.ui.switchView('students'); }">
+                    <button class="action-btn danger" data-click="deleteStudent" data-click-args="${app.utils.escapeHtml(JSON.stringify([student.id]))}">
                         <i class="fa-solid fa-trash"></i> Sil
                     </button>
                     ${app.utils.generateProfilePDF ? `
-                    <button class="action-btn primary" onclick="app.ui.downloadProfilePDF()">
+                    <button class="action-btn primary" data-click="downloadProfilePDF">
                         <i class="fa-solid fa-file-pdf"></i> PDF Rapor
                     </button>` : ''}
                 </div>
@@ -52,7 +52,7 @@ Object.assign(app.render, {
                         <p>${progress.completed} / ${progress.total}</p>
                     </div>
                 </div>
-                <div class="stat-card" style="cursor:pointer;" onclick="app.ui.editPackagePrompt('${student.id}')">
+                <div class="stat-card" style="cursor:pointer;" data-click="editPackagePrompt" data-click-args="${app.utils.escapeHtml(JSON.stringify([student.id]))}">
                     <div class="stat-icon green"><i class="fa-solid fa-box-open"></i></div>
                     <div class="stat-info">
                         <h4>Paket Durumu</h4>
@@ -64,12 +64,12 @@ Object.assign(app.render, {
 
         const renderTabs = () => `
             <div class="tabs">
-                <button class="tab-btn ${app.ui.activeStudentTab === 'curriculum' ? 'active' : ''}" onclick="app.ui.activeStudentTab='curriculum'; app.render.studentProgress()">Müfredat</button>
-                <button class="tab-btn ${app.ui.activeStudentTab === 'homework' ? 'active' : ''}" onclick="app.ui.activeStudentTab='homework'; app.render.studentProgress()">Ödevler</button>
-                <button class="tab-btn ${app.ui.activeStudentTab === 'logs' ? 'active' : ''}" onclick="app.ui.activeStudentTab='logs'; app.render.studentProgress()">Ders Kayıtları</button>
-                <button class="tab-btn ${app.ui.activeStudentTab === 'flashcards' ? 'active' : ''}" onclick="app.ui.activeStudentTab='flashcards'; app.render.studentProgress()">Kelime Kartları</button>
-                <button class="tab-btn ${app.ui.activeStudentTab === 'materials' ? 'active' : ''}" onclick="app.ui.activeStudentTab='materials'; app.render.studentProgress()">Materyaller</button>
-                <button class="tab-btn ${app.ui.activeStudentTab === 'exams' ? 'active' : ''}" onclick="app.ui.activeStudentTab='exams'; app.render.studentProgress()">Denemeler</button>
+                <button class="tab-btn ${app.ui.activeStudentTab === 'curriculum' ? 'active' : ''}" data-click="selectStudentTab" data-click-args="[&quot;curriculum&quot;]">Müfredat</button>
+                <button class="tab-btn ${app.ui.activeStudentTab === 'homework' ? 'active' : ''}" data-click="selectStudentTab" data-click-args="[&quot;homework&quot;]">Ödevler</button>
+                <button class="tab-btn ${app.ui.activeStudentTab === 'logs' ? 'active' : ''}" data-click="selectStudentTab" data-click-args="[&quot;logs&quot;]">Ders Kayıtları</button>
+                <button class="tab-btn ${app.ui.activeStudentTab === 'flashcards' ? 'active' : ''}" data-click="selectStudentTab" data-click-args="[&quot;flashcards&quot;]">Kelime Kartları</button>
+                <button class="tab-btn ${app.ui.activeStudentTab === 'materials' ? 'active' : ''}" data-click="selectStudentTab" data-click-args="[&quot;materials&quot;]">Materyaller</button>
+                <button class="tab-btn ${app.ui.activeStudentTab === 'exams' ? 'active' : ''}" data-click="selectStudentTab" data-click-args="[&quot;exams&quot;]">Denemeler</button>
             </div>
         `;
 
@@ -98,7 +98,7 @@ Object.assign(app.render, {
 
                 return `
                         <div class="progress-item ${isCompleted ? 'completed' : ''}">
-                            <div class="progress-header" onclick="app.ui.expandTheme('${theme.id}')">
+                            <div class="progress-header" data-click="expandTheme" data-click-args="${app.utils.escapeHtml(JSON.stringify([theme.id]))}">
                                 <div class="progress-title">
                                     <span class="theme-number">${idx + 1}</span>
                                     <h4>${app.utils.escapeHtml(theme.title)}</h4>
@@ -111,10 +111,10 @@ Object.assign(app.render, {
                             ${isExpanded ? `
                                 <div class="progress-details" style="display:block; padding: 1rem; border-top: 1px solid #eee; background: #f9fafb;">
                                     <div style="margin-bottom:1rem; display:flex; gap:1rem;">
-                                        <button class="action-btn ${isCompleted ? 'secondary' : 'primary'}" onclick="event.stopPropagation(); app.ui.toggleTheme('${student.id}', '${theme.id}')">
+                                        <button class="action-btn ${isCompleted ? 'secondary' : 'primary'}" data-click="toggleTheme" data-click-args="${app.utils.escapeHtml(JSON.stringify([student.id, theme.id]))}">
                                             ${isCompleted ? 'Tamamlanmadı Olarak İşaretle' : 'Tamamlandı Olarak İşaretle'}
                                         </button>
-                                        <button class="action-btn secondary" onclick="app.ui.openMebWordModal('${student.curriculum.level.startsWith('level') ? 'muf2' : 'muf1'}', '${student.curriculum.level}', '${theme.id}')">
+                                        <button class="action-btn secondary" data-click="openMebWordModal" data-click-args="${app.utils.escapeHtml(JSON.stringify([student.curriculum.level.startsWith('level') ? 'muf2' : 'muf1', student.curriculum.level, theme.id]))}">
                                             <i class="fa-solid fa-list"></i> Kelimeleri Gör
                                         </button>
                                     </div>
@@ -124,14 +124,14 @@ Object.assign(app.render, {
                                         <textarea 
                                             class="theme-note-input" 
                                             placeholder="Bu ünite ile ilgili notlarınız..."
-                                            onchange="app.models.saveThemeNote('${student.id}', '${theme.id}', this.value)"
+                                            data-change="saveThemeNote" data-change-args="${app.utils.escapeHtml(JSON.stringify([student.id, theme.id]))}"
                                         >${app.utils.escapeHtml(note || '')}</textarea>
                                     </div>
 
                                     <div class="theme-attachments-section" style="margin-top:1rem;">
                                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
                                             <h5><i class="fa-solid fa-paperclip"></i> Materyaller / Ödevler</h5>
-                                            <button class="btn-xs" onclick="app.ui.addThemeAttachmentPrompt('${student.id}', '${theme.id}')">
+                                            <button class="btn-xs" data-click="addThemeAttachmentPrompt" data-click-args="${app.utils.escapeHtml(JSON.stringify([student.id, theme.id]))}">
                                                 <i class="fa-solid fa-plus"></i> Ekle
                                             </button>
                                         </div>
@@ -142,7 +142,7 @@ Object.assign(app.render, {
                                                         <a href="${app.utils.escapeHtml(app.utils.materialUrl(att.url))}" target="_blank" rel="noopener noreferrer" class="${att.completed ? 'completed' : ''}">
                                                             <i class="fa-solid ${att.type === 'pdf' ? 'fa-file-pdf' : 'fa-link'}"></i> ${app.utils.escapeHtml(att.title)}
                                                         </a>
-                                                        <input type="checkbox" ${att.completed ? 'checked' : ''} onchange="app.models.toggleAttachmentComplete('${student.id}', '${theme.id}', '${att.id}'); app.render.studentProgress();">
+                                                        <input type="checkbox" ${att.completed ? 'checked' : ''} data-change="toggleAttachmentComplete" data-change-args="${app.utils.escapeHtml(JSON.stringify([student.id, theme.id, att.id]))}">
                                                     </li>
                                                 `).join('')}
                                             </ul>
@@ -178,7 +178,7 @@ Object.assign(app.render, {
                             ${completedCount} tamamlanmış
                         </p>
                     </div>
-                    <button class="action-btn primary" style="background:#f59e0b;" onclick="app.ui.addHomeworkPrompt('${s.id}')">
+                    <button class="action-btn primary" style="background:#f59e0b;" data-click="addHomeworkPrompt" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id]))}">
                         <i class="fa-solid fa-plus"></i> Yeni Ödev
                     </button>
                 </div>
@@ -211,10 +211,10 @@ Object.assign(app.render, {
                                     </div>
                                     <div style="display:flex; gap:0.5rem; align-items:center;">
                                         <label class="toggle-switch">
-                                            <input type="checkbox" ${h.completed ? 'checked' : ''} onchange="app.models.toggleHomework('${s.id}', '${h.id}'); app.render.studentProgress();">
+                                            <input type="checkbox" ${h.completed ? 'checked' : ''} data-change="toggleHomework" data-change-args="${app.utils.escapeHtml(JSON.stringify([s.id, h.id]))}">
                                             <span class="slider"></span>
                                         </label>
-                                        <button class="btn-icon danger" onclick="app.models.deleteHomework('${s.id}', '${h.id}'); app.render.studentProgress();" title="Sil">
+                                        <button class="btn-icon danger" data-click="deleteHomework" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id, h.id]))}" title="Sil">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     </div>
@@ -254,7 +254,7 @@ Object.assign(app.render, {
                         <h3 style="margin:0; color:#3b82f6;"><i class="fa-solid fa-book-open-reader"></i> Ders Kayıtları</h3>
                         <p style="margin:0.25rem 0 0; color:#6b7280; font-size:0.9rem;">Toplam ${logs.length} ders | ${app.utils.escapeHtml(logs.reduce((sum, l) => sum + (l.duration || 45), 0))} dakika</p>
                     </div>
-                    <button class="action-btn primary" style="background:#3b82f6;" onclick="app.ui.addLessonLogPrompt('${s.id}')">
+                    <button class="action-btn primary" style="background:#3b82f6;" data-click="addLessonLogPrompt" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id]))}">
                         <i class="fa-solid fa-plus"></i> Ders Ekle
                     </button>
                 </div>
@@ -276,7 +276,7 @@ Object.assign(app.render, {
                                             </div>
                                         </div>
                                     </div>
-                                    <button class="btn-icon danger" onclick="app.models.deleteLessonLog('${s.id}', '${log.id}'); app.render.studentProgress();" title="Sil">
+                                    <button class="btn-icon danger" data-click="deleteLessonLog" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id, log.id]))}" title="Sil">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </div>
@@ -335,7 +335,7 @@ Object.assign(app.render, {
             return `
                 <div class="tab-header-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
                     <h3 style="margin:0; color:var(--primary);"><i class="fa-solid fa-clone"></i> Kelime Kartları</h3>
-                    <button class="action-btn primary" onclick="app.ui.addFlashcardPrompt('${s.id}')">
+                    <button class="action-btn primary" data-click="addFlashcardPrompt" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id]))}">
                         <i class="fa-solid fa-plus"></i> Yeni Kart
                     </button>
                 </div>
@@ -347,7 +347,7 @@ Object.assign(app.render, {
                                 <h4 style="margin:0; color:#92400e;"><i class="fa-solid fa-brain"></i> Bugün Tekrar Edilecek</h4>
                                 <p style="margin:0.5rem 0 0; color:#b45309;">${todayCards.length} kart hazır</p>
                             </div>
-                            <button class="action-btn" style="background:#f59e0b; color:white;" onclick="app.ui.startFlashcardReview('${s.id}')">
+                            <button class="action-btn" style="background:#f59e0b; color:white;" data-click="startFlashcardReview" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id]))}">
                                 <i class="fa-solid fa-play"></i> Başla
                             </button>
                         </div>
@@ -369,7 +369,7 @@ Object.assign(app.render, {
                                     <div style="margin-top:0.75rem; font-size:0.8rem; color:#9ca3af;">
                                         <i class="fa-regular fa-clock"></i> Sonraki: ${new Date(card.nextReview).toLocaleDateString('tr-TR')}
                                     </div>
-                                    <button class="btn-icon danger" style="position:absolute; bottom:0.5rem; right:0.5rem;" onclick="app.models.deleteFlashcard('${s.id}', '${card.id}'); app.render.studentProgress();" title="Sil">
+                                    <button class="btn-icon danger" style="position:absolute; bottom:0.5rem; right:0.5rem;" data-click="deleteFlashcard" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id, card.id]))}" title="Sil">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </div>
@@ -406,7 +406,7 @@ Object.assign(app.render, {
                         <h3 style="margin:0; color:#8b5cf6;"><i class="fa-solid fa-folder-open"></i> Materyaller</h3>
                         <p style="margin:0.25rem 0 0; color:#6b7280; font-size:0.9rem;">Toplam ${materials.length} materyal</p>
                     </div>
-                    <button class="action-btn primary" style="background:#8b5cf6;" onclick="app.ui.addMaterialPrompt('${s.id}')">
+                    <button class="action-btn primary" style="background:#8b5cf6;" data-click="addMaterialPrompt" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id]))}">
                         <i class="fa-solid fa-plus"></i> Materyal Ekle
                     </button>
                 </div>
@@ -435,7 +435,7 @@ Object.assign(app.render, {
                                             <i class="fa-solid fa-external-link"></i> Aç
                                         </a>
                                     ` : ''}
-                                    <button class="btn-icon danger" onclick="app.models.deleteMaterial('${s.id}', '${m.id}'); app.render.studentProgress();" title="Sil">
+                                    <button class="btn-icon danger" data-click="deleteMaterial" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id, m.id]))}" title="Sil">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </div>
@@ -461,7 +461,7 @@ Object.assign(app.render, {
             return `
                 <div class="tab-header-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem;">
                     <h3 style="margin:0; color:var(--primary);"><i class="fa-solid fa-file-lines"></i> Denemeler</h3>
-                    <button class="action-btn primary" onclick="app.ui.addExamPrompt('${s.id}')">
+                    <button class="action-btn primary" data-click="addExamPrompt" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id]))}">
                         <i class="fa-solid fa-plus"></i> Deneme Ekle
                     </button>
                 </div>
@@ -492,7 +492,7 @@ Object.assign(app.render, {
                                     </p>
                                     ${exam.notes ? `<p style="margin:0.5rem 0 0; font-size:0.85rem; color:#9ca3af;">${app.utils.escapeHtml(exam.notes)}</p>` : ''}
                                 </div>
-                                <button class="btn-icon danger" onclick="app.models.deleteExam('${s.id}', '${exam.id}'); app.render.studentProgress();" title="Sil">
+                                <button class="btn-icon danger" data-click="deleteExam" data-click-args="${app.utils.escapeHtml(JSON.stringify([s.id, exam.id]))}" title="Sil">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </div>

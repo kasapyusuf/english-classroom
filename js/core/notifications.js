@@ -19,8 +19,18 @@ Object.assign(app, {
             // Load scheduled reminders
             const saved = localStorage.getItem('englishClassroom_reminders');
             if (saved) {
-                this.scheduledReminders = JSON.parse(saved);
-                this.scheduleAll();
+                try {
+                    const reminders = JSON.parse(saved);
+                    if (!Array.isArray(reminders)) return;
+                    this.scheduledReminders = reminders
+                        .filter(item => item && typeof item.time === 'string')
+                        .map(({ id, lessonId, day, time, minutesBefore, createdAt }) =>
+                            ({ id, lessonId, day, time, minutesBefore, createdAt }));
+                    if (reminders.some(item => item?.studentName)) this.save();
+                    this.scheduleAll();
+                } catch {
+                    app.ui.showToast('Hatırlatıcılar okunamadı.', 'warning');
+                }
             }
         },
 
@@ -81,7 +91,6 @@ Object.assign(app, {
             const reminder = {
                 id: `reminder_${lessonId}`,
                 lessonId,
-                studentName,
                 day,
                 time,
                 minutesBefore,
@@ -142,9 +151,10 @@ Object.assign(app, {
 
             if (msUntil > 0 && msUntil < 7 * 24 * 60 * 60 * 1000) { // Within a week
                 setTimeout(() => {
+                    if (!this.scheduledReminders.includes(reminder)) return;
                     this.send(
                         '📚 Ders Hatırlatması',
-                        `${reminder.studentName} ile dersiniz ${reminder.minutesBefore} dakika sonra başlıyor!`,
+                        `Dersiniz ${reminder.minutesBefore} dakika sonra başlıyor!`,
                         reminder.id
                     );
                     // Reschedule for next week

@@ -124,9 +124,9 @@ app.tools = {
                 <div class="tool-header">
                     <h3><i class="fa-solid fa-sync"></i> Görev Çarkım</h3>
                     <div class="mode-switches">
-                        <button class="mode-btn active" onclick="app.tools.setSpinnerMode('color', this)">Renk</button>
-                        <button class="mode-btn" onclick="app.tools.setSpinnerMode('number', this)">Sayı</button>
-                        <button class="mode-btn" onclick="app.tools.setSpinnerMode('animal', this)">Hayvan</button>
+                        <button class="mode-btn active" data-click="setSpinnerMode" data-click-args="[&quot;color&quot;]">Renk</button>
+                        <button class="mode-btn" data-click="setSpinnerMode" data-click-args="[&quot;number&quot;]">Sayı</button>
+                        <button class="mode-btn" data-click="setSpinnerMode" data-click-args="[&quot;animal&quot;]">Hayvan</button>
                     </div>
                 </div>
                 
@@ -142,7 +142,7 @@ app.tools = {
                 </div>
 
                 <div class="tool-controls">
-                    <button class="tool-btn primary big" onclick="app.tools.spinTaskWheel()">
+                    <button class="tool-btn primary big" data-click="spinTaskWheel">
                         <i class="fa-solid fa-rotate"></i> ÇEVİR
                     </button>
                 </div>
@@ -209,7 +209,7 @@ app.tools = {
                     ${visual}
                     <!-- Text hidden for non-readers or made secondary -->
                     <h4 class="secondary-text">${selected.text}</h4> 
-                    <button class="celebrate-btn small" onclick="app.tools.triggerConfetti()">
+                    <button class="celebrate-btn small" data-click="triggerConfetti">
                         <i class="fa-solid fa-hands-clapping"></i> Harika!
                     </button>
                 </div>
@@ -236,7 +236,7 @@ app.tools = {
                 </div>
 
                 <div class="tool-controls">
-                    <button class="tool-btn primary big" onclick="app.tools.newDetectiveTask()">
+                    <button class="tool-btn primary big" data-click="newDetectiveTask">
                         <i class="fa-solid fa-shuffle"></i> Yeni
                     </button>
                 </div>
@@ -312,7 +312,7 @@ app.tools = {
                 <div id="matrix-result" class="matrix-result"></div>
 
                 <div class="tool-controls">
-                    <button class="tool-btn primary big" onclick="app.tools.generateMovement()">
+                    <button class="tool-btn primary big" data-click="generateMovement">
                         <i class="fa-solid fa-bolt"></i> Göster
                     </button>
                 </div>
@@ -367,10 +367,10 @@ app.tools = {
                     <strong id="picture-answer" lang="en"></strong>
                 </div>
                 <div class="tool-controls">
-                    <button class="tool-btn secondary" onclick="app.tools.revealPicture()" id="picture-reveal">
+                    <button class="tool-btn secondary" data-click="revealPicture" id="picture-reveal">
                         <i class="fa-solid fa-eye"></i> Göster
                     </button>
-                    <button class="tool-btn primary" onclick="app.tools.nextPicture()">
+                    <button class="tool-btn primary" data-click="nextPicture">
                         <i class="fa-solid fa-forward"></i> Sonraki
                     </button>
                 </div>
@@ -424,7 +424,7 @@ app.tools = {
                 </div>
 
                 <div class="tool-controls">
-                    <button class="tool-btn primary big" onclick="app.tools.rollCubes()">
+                    <button class="tool-btn primary big" data-click="rollCubes">
                         <i class="fa-solid fa-dice"></i> AT
                     </button>
                 </div>
@@ -489,7 +489,7 @@ app.ui.openCustomModal = function (id, content) {
 
     modal.innerHTML = `
         <div class="modal-content tool-modal-wrapper">
-            <button class="close-btn-absolute" onclick="app.tools.stopEverything(); app.ui.closeModal('${id}')">
+            <button class="close-btn-absolute" data-click="stopEverything" data-click-args="${app.utils.escapeHtml(JSON.stringify([id]))}">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             ${content}

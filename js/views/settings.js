@@ -21,7 +21,7 @@ Object.assign(app.render, {
                             <p>Göz yorgunluğunu azaltmak için karanlık temayı etkinleştirin.</p>
                             <div class="toggle-container">
                                 <label class="switch">
-                                    <input type="checkbox" id="dark-mode-toggle" ${app.theme && app.theme.current === 'dark' ? 'checked' : ''} onchange="app.theme.toggle()">
+                                    <input type="checkbox" id="dark-mode-toggle" ${app.theme && app.theme.current === 'dark' ? 'checked' : ''} data-change="toggle">
                                     <span class="slider round"></span>
                                 </label>
                                 <span id="theme-status">${app.theme && app.theme.current === 'dark' ? 'Açık' : 'Kapalı'}</span>
@@ -33,7 +33,7 @@ Object.assign(app.render, {
                             <p>Uygulama ana rengini seçin.</p>
                             <div class="color-options" style="display:flex; gap:0.5rem; margin-top:1rem;">
                                 ${['red', 'blue', 'green', 'purple', 'orange'].map(color => `
-                                    <button onclick="app.theme.setColor('${color}')" 
+                                    <button data-click="setColor" data-click-args="${app.utils.escapeHtml(JSON.stringify([color]))}"
                                         class="color-btn ${app.theme && app.theme.currentColor === color ? 'active' : ''}" 
                                         style="width:36px; height:36px; border-radius:50%; border:3px solid ${app.theme && app.theme.currentColor === color ? 'var(--text-main)' : 'transparent'}; cursor:pointer; background:${color === 'red' ? '#ff4747' :
                 color === 'blue' ? '#3b82f6' :
@@ -56,11 +56,11 @@ Object.assign(app.render, {
                             <h4>PIN Koruması</h4>
                             <p>${hasPin ? 'PIN koruması aktif.' : 'Uygulamayı PIN ile koruyun.'}</p>
                             ${hasPin ? `
-                                <button class="settings-btn danger" onclick="app.security.removePin(); app.render.settings();">
+                                <button class="settings-btn danger" data-click="removePin">
                                     <i class="fa-solid fa-unlock"></i> PIN'i Kaldır
                                 </button>
                             ` : `
-                                <button class="settings-btn primary" onclick="app.render.showPinSetup()">
+                                <button class="settings-btn primary" data-click="showPinSetup">
                                     <i class="fa-solid fa-key"></i> PIN Ayarla
                                 </button>
                             `}
@@ -69,7 +69,7 @@ Object.assign(app.render, {
                             <i class="fa-solid fa-bell"></i>
                             <h4>Bildirimler</h4>
                             <p>Ders hatırlatmaları için bildirim izni.</p>
-                            <button class="settings-btn primary" onclick="app.notifications.requestPermission()">
+                            <button class="settings-btn primary" data-click="requestPermission">
                                 <i class="fa-solid fa-bell-slash"></i> İzin Ver
                             </button>
                         </div>
@@ -110,7 +110,7 @@ Object.assign(app.render, {
                             <i class="fa-solid fa-download"></i>
                             <h4>Yedekle</h4>
                             <p>Ders kayıtlarını, notları ve ödemeleri JSON olarak indirin. PIN ve görünüm ayarları dahil edilmez.</p>
-                            <button class="settings-btn primary" onclick="app.models.exportData()">
+                            <button class="settings-btn primary" data-click="exportData">
                                 <i class="fa-solid fa-file-export"></i> Yedek İndir
                             </button>
                         </div>
@@ -118,8 +118,8 @@ Object.assign(app.render, {
                             <i class="fa-solid fa-upload"></i>
                             <h4>Geri Yükle</h4>
                             <p>Yedek dosyasından verilerinizi geri yükleyin.</p>
-                            <input type="file" id="import-file" style="display:none" accept=".json" onchange="app.models.importData(this)">
-                            <button class="settings-btn primary" onclick="document.getElementById('import-file').click()">
+                            <input type="file" id="import-file" style="display:none" accept=".json" data-change="importData">
+                            <button class="settings-btn primary" data-click="chooseBackup">
                                 <i class="fa-solid fa-file-import"></i> Yedek Yükle
                             </button>
                         </div>
@@ -127,7 +127,7 @@ Object.assign(app.render, {
                             <i class="fa-solid fa-trash-can" style="color:#ef4444;"></i>
                             <h4>Sıfırla</h4>
                             <p>Tüm verileri siler ve başlangıç ayarlarına döner.</p>
-                            <button class="settings-btn danger" onclick="app.models.factoryReset()">
+                            <button class="settings-btn danger" data-click="factoryReset">
                                 <i class="fa-solid fa-triangle-exclamation"></i> Fabrika Ayarlarına Dön
                             </button>
                         </div>
@@ -145,7 +145,7 @@ Object.assign(app.render, {
                                     <div style="font-weight:600;">Yedek #${idx + 1}</div>
                                     <div style="font-size:0.8rem; color:var(--text-light);">${new Date(b.timestamp).toLocaleString('tr-TR')}</div>
                                 </div>
-                                <button onclick="if(confirm('Bu yedek mevcut kayıtların yerini alacak. Devam edilsin mi?')) { app.storage.restoreBackup('${b.timestamp}'); }" 
+                                <button data-click="restoreBackup" data-click-args="${app.utils.escapeHtml(JSON.stringify([b.timestamp]))}"
                                     style="background:var(--primary); color:white; border:none; padding:0.5rem 1rem; border-radius:8px; cursor:pointer; font-weight:600;">
                                     <i class="fa-solid fa-rotate-left"></i> Geri Yükle
                                 </button>
@@ -181,17 +181,9 @@ Object.assign(app.render, {
         this.addSettingsStyles();
     },
 
-    showPinSetup() {
-        app.ui.showCustomPrompt('PIN Ayarla', 'En az 4 haneli bir PIN girin:', '').then(pin => {
-            if (pin && pin.length >= 4) {
-                if (app.security && app.security.setPin) {
-                    app.security.setPin(pin);
-                    app.render.settings();
-                }
-            } else if (pin) {
-                app.ui.showToast('PIN en az 4 karakter olmalı', 'warning');
-            }
-        });
+    async showPinSetup() {
+        const pin = await app.ui.showCustomPrompt('PIN Ayarla', '4 ile 64 karakter arasında bir PIN girin.', '', true);
+        if (pin && await app.security.setPin(pin)) app.render.settings();
     },
 
     addSettingsStyles() {

@@ -23,7 +23,7 @@ Deneme için kurgusal kayıtlar kullanın. Tarayıcı kayıtları ve **Ayarlar �
 
 Uygulama açıkken beş dakikada bir değişiklikleri kontrol eder ve son üç otomatik yedeği aynı tarayıcıda tutar. Cihaz değiştirmeden önce bir JSON yedeği indirin. **Ayarlar → Yedek Yükle** seçtiğiniz dosyayı kontrol eder ve kayıtların üzerine yazmadan önce onay ister. PIN ve görünüm ayarları dosyaya eklenmez.
 
-Örnek temalar resmî müfredat yerine geçmez. Uygulama dosyaları önbelleğe alınır. Dış kaynaklardan yüklenen yazı tipleri, simgeler ve bazı kütüphaneler çevrimdışıyken kullanılamayabilir.
+Örnek temalar resmî müfredat yerine geçmez. Uygulama dosyaları önbelleğe alınır. Grafikler ve simgeler yerel dosyalardan yüklenir. PIN için HTTPS veya localhost kullanın. Doğrulama bilgisi her PIN için ayrı rastgele tuzla Web Crypto üzerinden türetilir. Eski kayıtlar ilk başarılı girişte bu biçime geçirilir. İçe aktarım sınırı 12 MiB.
 
 ## English
 
@@ -38,4 +38,4 @@ Use fictional data for demos. Records stay in browser storage. Both local record
 
 While open, the app checks for changes every five minutes and keeps up to three automatic backups in the same browser. Download a JSON backup before switching devices. **Ayarlar → Yedek Yükle** checks the selected file and asks before replacing your records. PIN and appearance preferences stay on the device.
 
-The service worker caches local app files. Fonts, icons and JavaScript libraries from external providers may be unavailable offline.
+The service worker caches local app files. Charts and icons come from [local libraries](vendor). Use HTTPS or localhost for PIN protection. The screen lock uses Web Crypto and a per-PIN random salt. Legacy lock records migrate on successful unlock in a secure context. Imports are limited to 12 MiB.

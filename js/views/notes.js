@@ -24,17 +24,17 @@ Object.assign(app.render, {
             <div class="notes-page">
                 <div class="notes-toolbar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
                     <div class="notes-filters" style="display:flex; gap:0.5rem;">
-                        <button class="filter-btn ${this.notesFilter === 'all' ? 'active' : ''}" onclick="app.render.notesFilter = 'all'; app.render.notes();">
+                        <button class="filter-btn ${this.notesFilter === 'all' ? 'active' : ''}" data-click="filterNotes" data-click-args="[&quot;all&quot;]">
                             Tümü <span class="badge">${allNotes.length}</span>
                         </button>
-                        <button class="filter-btn ${this.notesFilter === 'active' ? 'active' : ''}" onclick="app.render.notesFilter = 'active'; app.render.notes();">
+                        <button class="filter-btn ${this.notesFilter === 'active' ? 'active' : ''}" data-click="filterNotes" data-click-args="[&quot;active&quot;]">
                             Aktif <span class="badge">${activeCount}</span>
                         </button>
-                        <button class="filter-btn ${this.notesFilter === 'completed' ? 'active' : ''}" onclick="app.render.notesFilter = 'completed'; app.render.notes();">
+                        <button class="filter-btn ${this.notesFilter === 'completed' ? 'active' : ''}" data-click="filterNotes" data-click-args="[&quot;completed&quot;]">
                             Tamamlanan <span class="badge">${completedCount}</span>
                         </button>
                     </div>
-                    <button class="action-btn primary" onclick="app.ui.addGeneralNotePrompt()" style="padding: 0.8rem 1.5rem; font-size: 1rem; box-shadow: var(--shadow-md);">
+                    <button class="action-btn primary" data-click="addGeneralNotePrompt" style="padding: 0.8rem 1.5rem; font-size: 1rem; box-shadow: var(--shadow-md);">
                         <i class="fa-solid fa-plus"></i> Yeni Not Ekle
                     </button>
                 </div>
@@ -45,12 +45,12 @@ Object.assign(app.render, {
                             <div class="note-header">
                                 <h3 style="${note.completed ? 'text-decoration: line-through; opacity: 0.6;' : ''}">${app.utils.escapeHtml(note.title)}</h3>
                                 <div class="note-actions" style="display:flex; gap:0.5rem;">
-                                    <button onclick="app.models.toggleNoteComplete('${note.id}'); app.render.notes();" 
+                                    <button data-click="toggleNoteComplete" data-click-args="${app.utils.escapeHtml(JSON.stringify([note.id]))}"
                                         class="note-action-btn" title="${note.completed ? 'Geri Al' : 'Tamamla'}"
                                         style="color: ${note.completed ? 'var(--success)' : '#9ca3af'};">
                                         <i class="fa-solid fa-circle-check"></i>
                                     </button>
-                                    <button onclick="app.ui.showCustomConfirm('Bu notu silmek istediğinize emin misiniz?').then(ok => { if(ok) { app.models.deleteGeneralNote('${note.id}'); app.render.notes(); }})" 
+                                    <button data-click="deleteNote" data-click-args="${app.utils.escapeHtml(JSON.stringify([note.id]))}"
                                         class="note-action-btn delete" title="Sil">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>

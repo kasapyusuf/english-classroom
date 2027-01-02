@@ -65,7 +65,7 @@ Object.assign(app.render, {
                     </select>
                 </div>
 
-                <button class="add-student-btn" onclick="app.ui.openModal('studentModal')">
+                <button class="add-student-btn" data-click="openModal" data-click-args="[&quot;studentModal&quot;]">
                     <i class="fa-solid fa-plus"></i> Yeni Öğrenci
                 </button>
             </div>

@@ -60,7 +60,7 @@ Object.assign(app.render, {
         container.innerHTML = `
             <div class="view-header">
                 <h3>Sınıflarım</h3>
-                <button class="add-btn" onclick="app.ui.addClassPrompt()">
+                <button class="add-btn" data-click="addClassPrompt">
                     <i class="fa-solid fa-plus"></i> Yeni Sınıf
                 </button>
             </div>
@@ -73,17 +73,17 @@ Object.assign(app.render, {
                             <span class="student-count">${c.students.length} Öğrenci</span>
                         </div>
                         <div class="class-actions">
-                             <button class="action-btn sm" onclick="app.ui.switchView('random-picker')">
+                             <button class="action-btn sm" data-click="switchView" data-click-args="[&quot;random-picker&quot;]">
                                 <i class="fa-solid fa-dharmachakra"></i> Araçlar
                             </button>
-                             <button class="action-btn sm primary" onclick="app.render.classDetail('${c.id}')">
+                             <button class="action-btn sm primary" data-click="classDetail" data-click-args="${app.utils.escapeHtml(JSON.stringify([c.id]))}">
                                 <i class="fa-solid fa-eye"></i> Detay
                             </button>
                         </div>
                     </div>
                 `).join('')}
                 
-                <div class="add-class-card" onclick="app.ui.addClassPrompt()">
+                <div class="add-class-card" data-click="addClassPrompt">
                     <div style="background:var(--primary-light); width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--primary); margin-bottom:1rem;">
                         <i class="fa-solid fa-plus"></i>
                     </div>
@@ -106,21 +106,21 @@ Object.assign(app.render, {
         container.innerHTML = `
             <div class="class-detail-page">
                 <div class="header">
-                    <button class="back-btn" onclick="app.render.classes()"><i class="fa-solid fa-arrow-left"></i> Sınıflara Dön</button>
+                    <button class="back-btn" data-click="classes"><i class="fa-solid fa-arrow-left"></i> Sınıflara Dön</button>
                     <div style="text-align:center;">
                         <h2>${app.utils.escapeHtml(cls.name)}</h2>
                         <span style="color:var(--text-light); font-size:0.9rem;">${cls.students.length} Öğrenci</span>
                     </div>
-                    <button class="add-student-btn" onclick="app.ui.addStudentToClassPrompt('${classId}')">
+                    <button class="add-student-btn" data-click="addStudentToClassPrompt" data-click-args="${app.utils.escapeHtml(JSON.stringify([classId]))}">
                         <i class="fa-solid fa-user-plus"></i> Öğrenci Ekle
                     </button>
                 </div>
                 
                 <div class="tab-nav">
-                    <button class="tab-item ${app.data.classDetailTab === 'students' ? 'active' : ''}" onclick="app.data.classDetailTab = 'students'; app.render.classDetail('${classId}')">
+                    <button class="tab-item ${app.data.classDetailTab === 'students' ? 'active' : ''}" data-click="selectClassTab" data-click-args="${app.utils.escapeHtml(JSON.stringify([classId, 'students']))}">
                         <i class="fa-solid fa-users"></i> Öğrenciler
                     </button>
-                    <button class="tab-item ${app.data.classDetailTab === 'attendance' ? 'active' : ''}" onclick="app.data.classDetailTab = 'attendance'; app.render.classDetail('${classId}')">
+                    <button class="tab-item ${app.data.classDetailTab === 'attendance' ? 'active' : ''}" data-click="selectClassTab" data-click-args="${app.utils.escapeHtml(JSON.stringify([classId, 'attendance']))}">
                         <i class="fa-solid fa-clipboard-check"></i> Yoklama Geçmişi
                     </button>
                 </div>
@@ -138,7 +138,7 @@ Object.assign(app.render, {
                 <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--text-light); background: rgba(255,255,255,0.5); border-radius:12px; border: 2px dashed var(--border-color);">
                     <i class="fa-solid fa-users-slash" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
                     <p>Bu sınıfta henüz öğrenci yok.</p>
-                    <button onclick="app.ui.addStudentToClassPrompt('${classId}')" style="margin-top:1rem; color:var(--primary); background:none; border:none; font-weight:600; cursor:pointer;">
+                    <button data-click="addStudentToClassPrompt" data-click-args="${app.utils.escapeHtml(JSON.stringify([classId]))}" style="margin-top:1rem; color:var(--primary); background:none; border:none; font-weight:600; cursor:pointer;">
                         + İlk Öğrenciyi Ekle
                     </button>
                 </div>
@@ -211,7 +211,7 @@ Object.assign(app.render, {
 
             <div class="tools-grid-dashboard">
                 <!-- 1. Görev Çarkı -->
-                <div class="tool-card-item" onclick="app.tools.openSpinner()">
+                <div class="tool-card-item" data-click="openSpinner">
                     <div class="tool-icon-wrapper color-1">
                         <i class="fa-solid fa-dharmachakra"></i>
                     </div>
@@ -220,7 +220,7 @@ Object.assign(app.render, {
                 </div>
 
                 <!-- 2. Nesne Dedektifi -->
-                <div class="tool-card-item" onclick="app.tools.openDetective()">
+                <div class="tool-card-item" data-click="openDetective">
                     <div class="tool-icon-wrapper color-2">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </div>
@@ -229,7 +229,7 @@ Object.assign(app.render, {
                 </div>
 
                 <!-- 3. Hareket Matriksi -->
-                <div class="tool-card-item" onclick="app.tools.openMovement()">
+                <div class="tool-card-item" data-click="openMovement">
                     <div class="tool-icon-wrapper color-3">
                         <i class="fa-solid fa-person-running"></i>
                     </div>
@@ -238,7 +238,7 @@ Object.assign(app.render, {
                 </div>
 
                 <!-- 4. Kelime Avcısı -->
-                <div class="tool-card-item" onclick="app.tools.openPictureCards()">
+                <div class="tool-card-item" data-click="openPictureCards">
                     <div class="tool-icon-wrapper color-4">
                         <i class="fa-solid fa-image"></i>
                     </div>
@@ -247,7 +247,7 @@ Object.assign(app.render, {
                 </div>
 
                 <!-- 5. Hikaye Küpleri -->
-                <div class="tool-card-item" onclick="app.tools.openStoryCubes()">
+                <div class="tool-card-item" data-click="openStoryCubes">
                     <div class="tool-icon-wrapper color-5">
                         <i class="fa-solid fa-cubes"></i>
                     </div>
@@ -256,7 +256,7 @@ Object.assign(app.render, {
                 </div>
 
                 <!-- 6. Öğrenci Seçici (Eski Çark) -->
-                <div class="tool-card-item" onclick="app.ui.openModal('pickerModal')">
+                <div class="tool-card-item" data-click="openModal" data-click-args="[&quot;pickerModal&quot;]">
                     <div class="tool-icon-wrapper color-6">
                         <i class="fa-solid fa-user-tag"></i>
                     </div>

@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="description"
         content="English Classroom - Öğrenci takip ve sınıf yönetim sistemi. Öğrenci ilerlemesini takip edin, müfredat yönetin ve ders programınızı organize edin.">
@@ -14,10 +16,10 @@
     <title>English Classroom - Öğrenci Takip Sistemi</title>
     
     
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha512-pnU17Y0qR5fo5oyWmlxHg/7wlUhRfnsjjuDmPzWm4e4xowQ/dj/soMhdcbaJLOWE068+EDY1wpMwtvU0dPZtdQ==" crossorigin="anonymous"></script>
+    <!-- chart.js 4.6.4 -->
+    <script src="vendor/chartjs/chart.umd.min.js" integrity="sha512-pnU17Y0qR5fo5oyWmlxHg/7wlUhRfnsjjuDmPzWm4e4xowQ/dj/soMhdcbaJLOWE068+EDY1wpMwtvU0dPZtdQ=="></script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="style-mobile.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="vendor/fontawesome/icons.css">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="icon" href="logo-192.png" type="image/png" sizes="192x192">
@@ -36,37 +38,37 @@
             <nav class="main-nav" role="navigation" aria-label="Ana navigasyon">
                 <!-- Tracking Mode Menu -->
                 <div id="tracking-nav" class="nav-group">
-                    <button class="nav-item active" data-view="dashboard" onclick="app.ui.switchView('dashboard')"
+                    <button class="nav-item active" data-view="dashboard" data-click="switchView" data-click-args="[&quot;dashboard&quot;]"
                         aria-label="Genel Bakış Sayfası">
                         <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
                         <span>Genel Bakış</span>
                     </button>
-                    <button class="nav-item" data-view="students" onclick="app.ui.switchView('students')"
+                    <button class="nav-item" data-view="students" data-click="switchView" data-click-args="[&quot;students&quot;]"
                         aria-label="Öğrenciler Sayfası">
                         <i class="fa-solid fa-users" aria-hidden="true"></i>
                         <span>Öğrenciler</span>
                     </button>
-                    <button class="nav-item" data-view="curriculum" onclick="app.ui.switchView('curriculum')"
+                    <button class="nav-item" data-view="curriculum" data-click="switchView" data-click-args="[&quot;curriculum&quot;]"
                         aria-label="Müfredat Sayfası">
                         <i class="fa-solid fa-book-open" aria-hidden="true"></i>
                         <span>Müfredat</span>
                     </button>
-                    <button class="nav-item" data-view="notes" onclick="app.ui.switchView('notes')"
+                    <button class="nav-item" data-view="notes" data-click="switchView" data-click-args="[&quot;notes&quot;]"
                         aria-label="Notlar Sayfası">
                         <i class="fa-solid fa-sticky-note" aria-hidden="true"></i>
                         <span>Notlar</span>
                     </button>
-                    <button class="nav-item" data-view="schedule" onclick="app.ui.switchView('schedule')"
+                    <button class="nav-item" data-view="schedule" data-click="switchView" data-click-args="[&quot;schedule&quot;]"
                         aria-label="Program Sayfası">
                         <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
                         <span>Program</span>
                     </button>
-                    <button class="nav-item" data-view="financials" onclick="app.ui.switchView('financials')"
+                    <button class="nav-item" data-view="financials" data-click="switchView" data-click-args="[&quot;financials&quot;]"
                         aria-label="Finans Sayfası">
                         <i class="fa-solid fa-wallet" aria-hidden="true"></i>
                         <span>Finans</span>
                     </button>
-                    <button class="nav-item" data-view="settings" onclick="app.ui.switchView('settings')"
+                    <button class="nav-item" data-view="settings" data-click="switchView" data-click-args="[&quot;settings&quot;]"
                         aria-label="Ayarlar Sayfası">
                         <i class="fa-solid fa-gear" aria-hidden="true"></i>
                         <span>Ayarlar</span>
@@ -76,26 +78,26 @@
                 <!-- Classroom Mode Menu -->
                 <div id="classroom-nav" class="nav-group" style="display: none;">
                     <button class="nav-item" data-view="classroom-dashboard"
-                        onclick="app.ui.switchView('classroom-dashboard')" aria-label="Sınıf Paneli">
+                        data-click="switchView" data-click-args="[&quot;classroom-dashboard&quot;]" aria-label="Sınıf Paneli">
                         <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
                         <span>Panel</span>
                     </button>
-                    <button class="nav-item" data-view="classes" onclick="app.ui.switchView('classes')"
+                    <button class="nav-item" data-view="classes" data-click="switchView" data-click-args="[&quot;classes&quot;]"
                         aria-label="Sınıflarım Sayfası">
                         <i class="fa-solid fa-school" aria-hidden="true"></i>
                         <span>Sınıflarım</span>
                     </button>
-                    <button class="nav-item" data-view="random-picker" onclick="app.ui.switchView('random-picker')"
+                    <button class="nav-item" data-view="random-picker" data-click="switchView" data-click-args="[&quot;random-picker&quot;]"
                         aria-label="Sınıf Araçları Sayfası">
                         <i class="fa-solid fa-shapes" aria-hidden="true"></i>
                         <span>Sınıf Araçları</span>
                     </button>
-                    <button class="nav-item" data-view="notes" onclick="app.ui.switchView('notes')"
+                    <button class="nav-item" data-view="notes" data-click="switchView" data-click-args="[&quot;notes&quot;]"
                         aria-label="Notlar Sayfası">
                         <i class="fa-solid fa-sticky-note" aria-hidden="true"></i>
                         <span>Notlar</span>
                     </button>
-                    <button class="nav-item" data-view="classSchedule" onclick="app.ui.switchView('classSchedule')"
+                    <button class="nav-item" data-view="classSchedule" data-click="switchView" data-click-args="[&quot;classSchedule&quot;]"
                         aria-label="Program Sayfası">
                         <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
                         <span>Program</span>
@@ -103,7 +105,7 @@
                 </div>
 
                 <div class="mode-switcher-container">
-                    <button class="mode-switch-btn" onclick="app.ui.toggleMode()">
+                    <button class="mode-switch-btn" data-click="toggleMode">
                         <i class="fa-solid fa-repeat"></i>
                         <span id="mode-text">Sınıf Moduna Geç</span>
                     </button>
@@ -134,7 +136,7 @@
         </main>
 
         <!-- Mobile Sidebar Overlay -->
-        <div id="sidebar-overlay" class="sidebar-overlay" onclick="app.ui.toggleSidebar()"></div>
+        <div id="sidebar-overlay" class="sidebar-overlay" data-click="toggleSidebar"></div>
     </div>
 
     <!-- Student Modal -->
@@ -142,7 +144,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3>Yeni Öğrenci Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('studentModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;studentModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
@@ -180,7 +182,7 @@
                             class="fa-solid fa-layer-group"></i> Yeni Ünite</h3>
                     <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">Müfredata yeni bir ünite ekleyin</p>
                 </div>
-                <button class="close-btn" onclick="app.ui.closeModal('unitModal')"
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;unitModal&quot;]"
                     style="color: white; opacity: 0.8; background: rgba(255,255,255,0.2); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
@@ -203,10 +205,10 @@
                 </form>
             </div>
             <div class="modal-footer" style="padding: 1rem 2rem 2rem; border: none; display: flex; gap: 1rem;">
-                <button type="button" onclick="app.ui.closeModal('unitModal')"
+                <button type="button" data-click="closeModal" data-click-args="[&quot;unitModal&quot;]"
                     style="flex: 1; padding: 0.8rem; border: 1px solid #e5e7eb; background: white; color: #374151; border-radius: 8px; font-weight: 600; cursor: pointer;">İptal</button>
                 <button type="button"
-                    onclick="document.querySelector('#unitForm').dispatchEvent(new Event('submit', {cancelable: true, bubbles: true}))"
+                    data-click="submitUnit"
                     style="flex: 1; padding: 0.8rem; background: #3b82f6; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);">Oluştur</button>
             </div>
         </div>
@@ -225,7 +227,7 @@
                         <p style="margin: 5px 0 0; opacity: 0.9; font-size: 0.9rem;">Kelime ve konu başlıklarını yönetin
                         </p>
                     </div>
-                    <button class="close-btn" onclick="app.ui.closeModal('wordModal')"
+                    <button class="close-btn" data-click="closeModal" data-click-args="[&quot;wordModal&quot;]"
                         style="color: white; opacity: 0.8; background: rgba(255,255,255,0.2); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border:0; cursor:pointer;"><i
                             class="fa-solid fa-xmark"></i></button>
                 </div>
@@ -236,7 +238,7 @@
                 <!-- Add Word Section -->
                 <div id="add-word-form-container"
                     style="background: white; padding: 1.5rem; border-bottom: 1px solid #e5e7eb; flex-shrink: 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); z-index: 10;">
-                    <form id="wordForm" onsubmit="event.preventDefault(); app.ui.addWordToUnit();"
+                    <form id="wordForm" data-submit="addWordToUnit"
                         style="display: flex; flex-direction: column; gap: 1rem;">
                         <input type="hidden" name="unitId" id="hidden-word-unit">
                         <input type="hidden" name="group" id="hidden-word-group">
@@ -300,7 +302,7 @@
         <div class="modal-content modal-lg">
             <div class="modal-header meb-modal-header">
                 <h3 id="meb-word-modal-title">Tema Kelimeleri</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('mebWordModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;mebWordModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
@@ -316,13 +318,13 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-dharmachakra"></i> Öğrenci Seçici</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('pickerModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;pickerModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body" style="text-align: center;">
                 <div class="form-group">
                     <label>Sınıf Seçin</label>
-                    <select id="picker-class-select" onchange="app.ui.loadPickerStudents()">
+                    <select id="picker-class-select" data-change="loadPickerStudents">
                         <option value="">Seçiniz...</option>
                     </select>
                 </div>
@@ -332,7 +334,7 @@
                     <p style="color: var(--text-light);">Sınıf seçin ve çarkı çevirin</p>
                 </div>
 
-                <button id="spin-btn" onclick="app.ui.spinWheel()"
+                <button id="spin-btn" data-click="spinWheel"
                     style="display:none; width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; border-radius: var(--radius-md); font-weight: 700; font-size: 1.1rem; cursor: pointer; box-shadow: var(--shadow-md);">
                     <i class="fa-solid fa-rotate"></i> Çarkı Çevir
                 </button>
@@ -345,13 +347,13 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-clipboard-user" style="color:var(--success)"></i> Yoklama Al</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('attendanceModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;attendanceModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
                     <label>Sınıf Seçin</label>
-                    <select id="modal-att-class-select" onchange="app.ui.renderAttendanceList(this.value)">
+                    <select id="modal-att-class-select" data-change="renderAttendanceList">
                         <option value="">Seçiniz...</option>
                     </select>
                 </div>
@@ -362,7 +364,7 @@
                 </div>
 
                 <div class="modal-footer" style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
-                    <button class="btn-primary" onclick="app.ui.saveModalAttendance()"
+                    <button class="btn-primary" data-click="saveModalAttendance"
                         style="background:var(--success); color:white; padding:0.8rem 1.5rem; border-radius:var(--radius-md); border:none; font-weight:600; cursor:pointer;">
                         <i class="fa-solid fa-check"></i> Kaydet
                     </button>
@@ -376,11 +378,11 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-note-sticky" style="color:#fbbf24;"></i> Yeni Not Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('noteModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;noteModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
-                <form id="noteForm" onsubmit="event.preventDefault(); app.ui.saveNote();">
+                <form id="noteForm" data-submit="saveNote">
                     <div class="form-group">
                         <label>Not Başlığı</label>
                         <input type="text" id="note-title" name="title" placeholder="Örn: Toplantı notları..." required>
@@ -394,19 +396,19 @@
                         <label>Not Rengi</label>
                         <div class="color-picker" id="note-color-picker">
                             <button type="button" class="color-option active" data-color="yellow"
-                                style="background:#fef3c7;" onclick="app.ui.selectNoteColor('yellow')"></button>
+                                style="background:#fef3c7;" data-click="selectNoteColor" data-click-args="[&quot;yellow&quot;]"></button>
                             <button type="button" class="color-option" data-color="green" style="background:#d1fae5;"
-                                onclick="app.ui.selectNoteColor('green')"></button>
+                                data-click="selectNoteColor" data-click-args="[&quot;green&quot;]"></button>
                             <button type="button" class="color-option" data-color="blue" style="background:#dbeafe;"
-                                onclick="app.ui.selectNoteColor('blue')"></button>
+                                data-click="selectNoteColor" data-click-args="[&quot;blue&quot;]"></button>
                             <button type="button" class="color-option" data-color="pink" style="background:#fce7f3;"
-                                onclick="app.ui.selectNoteColor('pink')"></button>
+                                data-click="selectNoteColor" data-click-args="[&quot;pink&quot;]"></button>
                             <button type="button" class="color-option" data-color="purple" style="background:#ede9fe;"
-                                onclick="app.ui.selectNoteColor('purple')"></button>
+                                data-click="selectNoteColor" data-click-args="[&quot;purple&quot;]"></button>
                         </div>
                     </div>
                     <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                        <button type="button" onclick="app.ui.closeModal('noteModal')"
+                        <button type="button" data-click="closeModal" data-click-args="[&quot;noteModal&quot;]"
                             style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
                         <button type="submit"
                             style="flex:1; padding:0.8rem; background:var(--primary); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
@@ -422,28 +424,28 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-calendar-plus" style="color:var(--primary);"></i> Ders Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('scheduleModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;scheduleModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
-                <form id="scheduleForm" onsubmit="event.preventDefault(); app.ui.saveScheduleItem();">
+                <form id="scheduleForm" data-submit="saveScheduleItem">
                     <div class="form-group">
                         <label>Gün Seçin</label>
                         <div class="day-selector" id="day-selector">
                             <button type="button" class="day-btn" data-day="Pazartesi"
-                                onclick="app.ui.selectDay('Pazartesi')">Pzt</button>
+                                data-click="selectDay" data-click-args="[&quot;Pazartesi&quot;]">Pzt</button>
                             <button type="button" class="day-btn" data-day="Salı"
-                                onclick="app.ui.selectDay('Salı')">Sal</button>
+                                data-click="selectDay" data-click-args="[&quot;Salı&quot;]">Sal</button>
                             <button type="button" class="day-btn" data-day="Çarşamba"
-                                onclick="app.ui.selectDay('Çarşamba')">Çar</button>
+                                data-click="selectDay" data-click-args="[&quot;Çarşamba&quot;]">Çar</button>
                             <button type="button" class="day-btn" data-day="Perşembe"
-                                onclick="app.ui.selectDay('Perşembe')">Per</button>
+                                data-click="selectDay" data-click-args="[&quot;Perşembe&quot;]">Per</button>
                             <button type="button" class="day-btn" data-day="Cuma"
-                                onclick="app.ui.selectDay('Cuma')">Cum</button>
+                                data-click="selectDay" data-click-args="[&quot;Cuma&quot;]">Cum</button>
                             <button type="button" class="day-btn" data-day="Cumartesi"
-                                onclick="app.ui.selectDay('Cumartesi')">Cmt</button>
+                                data-click="selectDay" data-click-args="[&quot;Cumartesi&quot;]">Cmt</button>
                             <button type="button" class="day-btn" data-day="Pazar"
-                                onclick="app.ui.selectDay('Pazar')">Paz</button>
+                                data-click="selectDay" data-click-args="[&quot;Pazar&quot;]">Paz</button>
                         </div>
                     </div>
                     <div class="form-group">
@@ -461,7 +463,7 @@
                         <input type="number" id="schedule-price" placeholder="Örn: 500" min="0">
                     </div>
                     <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                        <button type="button" onclick="app.ui.closeModal('scheduleModal')"
+                        <button type="button" data-click="closeModal" data-click-args="[&quot;scheduleModal&quot;]"
                             style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
                         <button type="submit"
                             style="flex:1; padding:0.8rem; background:var(--primary); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
@@ -477,24 +479,24 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-calendar-plus" style="color:var(--success);"></i> Sınıf Dersi Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('classScheduleModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;classScheduleModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
-                <form id="classScheduleForm" onsubmit="event.preventDefault(); app.ui.saveClassScheduleItem();">
+                <form id="classScheduleForm" data-submit="saveClassScheduleItem">
                     <div class="form-group">
                         <label>Gün Seçin</label>
                         <div class="day-selector" id="class-day-selector">
                             <button type="button" class="day-btn class-day" data-day="Pazartesi"
-                                onclick="app.ui.selectClassDay('Pazartesi')">Pzt</button>
+                                data-click="selectClassDay" data-click-args="[&quot;Pazartesi&quot;]">Pzt</button>
                             <button type="button" class="day-btn class-day" data-day="Salı"
-                                onclick="app.ui.selectClassDay('Salı')">Sal</button>
+                                data-click="selectClassDay" data-click-args="[&quot;Salı&quot;]">Sal</button>
                             <button type="button" class="day-btn class-day" data-day="Çarşamba"
-                                onclick="app.ui.selectClassDay('Çarşamba')">Çar</button>
+                                data-click="selectClassDay" data-click-args="[&quot;Çarşamba&quot;]">Çar</button>
                             <button type="button" class="day-btn class-day" data-day="Perşembe"
-                                onclick="app.ui.selectClassDay('Perşembe')">Per</button>
+                                data-click="selectClassDay" data-click-args="[&quot;Perşembe&quot;]">Per</button>
                             <button type="button" class="day-btn class-day" data-day="Cuma"
-                                onclick="app.ui.selectClassDay('Cuma')">Cum</button>
+                                data-click="selectClassDay" data-click-args="[&quot;Cuma&quot;]">Cum</button>
                         </div>
                     </div>
                     <div class="form-group">
@@ -517,7 +519,7 @@
                             rows="2"></textarea>
                     </div>
                     <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                        <button type="button" onclick="app.ui.closeModal('classScheduleModal')"
+                        <button type="button" data-click="closeModal" data-click-args="[&quot;classScheduleModal&quot;]"
                             style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
                         <button type="submit"
                             style="flex:1; padding:0.8rem; background:var(--success); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
@@ -533,11 +535,11 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="transactionModalTitle">İşlem Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('transactionModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;transactionModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
-                <form id="transactionForm" onsubmit="event.preventDefault(); app.ui.saveTransaction();">
+                <form id="transactionForm" data-submit="saveTransaction">
                     <input type="hidden" id="transaction-type">
                     <div class="form-group" id="student-select-group" style="display:none;">
                         <label>Öğrenci (Opsiyonel)</label>
@@ -567,7 +569,7 @@
                         <input type="date" id="transaction-date" required>
                     </div>
                     <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                        <button type="button" onclick="app.ui.closeModal('transactionModal')"
+                        <button type="button" data-click="closeModal" data-click-args="[&quot;transactionModal&quot;]"
                             style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
                         <button type="submit" id="transaction-submit-btn"
                             style="flex:1; padding:0.8rem; background:var(--primary); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
@@ -625,12 +627,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-clipboard-list" style="color:#f59e0b;"></i> Ödev Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('homeworkModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;homeworkModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="homework-student-id">
-                <form id="homeworkForm" onsubmit="event.preventDefault(); app.ui.saveHomework();">
+                <form id="homeworkForm" data-submit="saveHomework">
                     <div class="form-group">
                         <label>Ödev Başlığı *</label>
                         <input type="text" id="homework-title" placeholder="Örn: Unit 3 Kelimelerini Ezberle" required>
@@ -659,7 +661,7 @@
                         <input type="text" id="homework-unit" placeholder="Örn: Animals, Greetings">
                     </div>
                     <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                        <button type="button" onclick="app.ui.closeModal('homeworkModal')"
+                        <button type="button" data-click="closeModal" data-click-args="[&quot;homeworkModal&quot;]"
                             style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
                         <button type="submit"
                             style="flex:1; padding:0.8rem; background:#f59e0b; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
@@ -675,12 +677,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-book-open-reader" style="color:#3b82f6;"></i> Ders Kaydı Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('lessonLogModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;lessonLogModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="lesson-student-id">
-                <form id="lessonLogForm" onsubmit="event.preventDefault(); app.ui.saveLessonLog();">
+                <form id="lessonLogForm" data-submit="saveLessonLog">
                     <div class="form-row" style="display:flex; gap:1rem;">
                         <div class="form-group" style="flex:1;">
                             <label>Ders Tarihi *</label>
@@ -725,7 +727,7 @@
                             placeholder="Veliye iletilecek kısa özet..."></textarea>
                     </div>
                     <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                        <button type="button" onclick="app.ui.closeModal('lessonLogModal')"
+                        <button type="button" data-click="closeModal" data-click-args="[&quot;lessonLogModal&quot;]"
                             style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
                         <button type="submit"
                             style="flex:1; padding:0.8rem; background:#3b82f6; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
@@ -741,12 +743,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-folder-open" style="color:#8b5cf6;"></i> Materyal Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('materialModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;materialModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="material-student-id">
-                <form id="materialForm" onsubmit="event.preventDefault(); app.ui.saveMaterial();">
+                <form id="materialForm" data-submit="saveMaterial">
                     <div class="form-group">
                         <label>Materyal Adı *</label>
                         <input type="text" id="material-title" placeholder="Örn: Unit 3 Worksheet, Animal Flashcards"
@@ -780,7 +782,7 @@
                         <input type="text" id="material-unit" placeholder="Örn: Unit 3, Greetings Theme">
                     </div>
                     <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                        <button type="button" onclick="app.ui.closeModal('materialModal')"
+                        <button type="button" data-click="closeModal" data-click-args="[&quot;materialModal&quot;]"
                             style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
                         <button type="submit"
                             style="flex:1; padding:0.8rem; background:#8b5cf6; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
@@ -796,12 +798,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-file-lines" style="color:#10b981;"></i> Deneme/Sınav Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('examModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;examModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="exam-student-id">
-                <form id="examForm" onsubmit="event.preventDefault(); app.ui.saveExam();">
+                <form id="examForm" data-submit="saveExam">
                     <div class="form-group">
                         <label>Sınav Adı *</label>
                         <input type="text" id="exam-title" placeholder="Örn: Unit 3 Quiz, Yarıyıl Sınavı" required>
@@ -848,7 +850,7 @@
                             placeholder="Sınav hakkında notlar, öğrencinin performansı..."></textarea>
                     </div>
                     <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                        <button type="button" onclick="app.ui.closeModal('examModal')"
+                        <button type="button" data-click="closeModal" data-click-args="[&quot;examModal&quot;]"
                             style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
                         <button type="submit"
                             style="flex:1; padding:0.8rem; background:#10b981; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
@@ -864,12 +866,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-clone" style="color:#ec4899;"></i> Kelime Kartı Ekle</h3>
-                <button class="close-btn" onclick="app.ui.closeModal('flashcardModal')"><i
+                <button class="close-btn" data-click="closeModal" data-click-args="[&quot;flashcardModal&quot;]"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="flashcard-student-id">
-                <form id="flashcardForm" onsubmit="event.preventDefault(); app.ui.saveFlashcard();">
+                <form id="flashcardForm" data-submit="saveFlashcard">
                     <div class="form-group">
                         <label>İngilizce Kelime *</label>
                         <input type="text" id="flashcard-term" placeholder="Örn: cat" required>
@@ -899,7 +901,7 @@
                         </select>
                     </div>
                     <div class="modal-footer" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                        <button type="button" onclick="app.ui.closeModal('flashcardModal')"
+                        <button type="button" data-click="closeModal" data-click-args="[&quot;flashcardModal&quot;]"
                             style="flex:1; padding:0.8rem; background:var(--bg-color); color:var(--text-secondary); border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;">İptal</button>
                         <button type="submit"
                             style="flex:1; padding:0.8rem; background:#ec4899; color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer;"><i
@@ -939,6 +941,7 @@
     <script src="js/views/settings.js"></script>
 
     <!-- Main Initialization -->
+    <script src="js/ui/actions.js"></script>
     <script src="app.js"></script>
 
     <!-- Custom Prompt Modal -->
@@ -948,8 +951,8 @@
             <p id="prompt-message" style="margin-bottom: 1rem; color: var(--text-secondary);">Mesaj</p>
             <input type="text" id="prompt-input" class="modal-input" placeholder="...">
             <div class="modal-actions">
-                <button class="btn-cancel" onclick="app.ui.closeCustomPrompt(null)">İptal</button>
-                <button class="btn-confirm" onclick="app.ui.confirmCustomPrompt()">Tamam</button>
+                <button class="btn-cancel" data-click="closeCustomPrompt">İptal</button>
+                <button class="btn-confirm" data-click="confirmCustomPrompt">Tamam</button>
             </div>
         </div>
     </div>
@@ -961,8 +964,8 @@
             <p id="confirm-message" style="margin-bottom: 1.5rem; color: #4b5563;">Bu işlemi yapmak istediğinize emin
                 misiniz?</p>
             <div class="modal-actions">
-                <button class="btn-cancel" onclick="app.ui.resolveCustomConfirm(false)">İptal</button>
-                <button class="btn-confirm" onclick="app.ui.resolveCustomConfirm(true)"
+                <button class="btn-cancel" data-click="cancelConfirm">İptal</button>
+                <button class="btn-confirm" data-click="acceptConfirm"
                     style="background:#ef4444;">Evet, Eminim</button>
             </div>
         </div>
@@ -976,23 +979,14 @@
             </div>
             <h2>English Classroom</h2>
             <p>Devam etmek için PIN girin</p>
-            <input type="password" id="pin-input" class="pin-input" maxlength="6" placeholder="••••">
-            <button onclick="app.security.unlock(document.getElementById('pin-input').value)" class="unlock-btn">
+            <input type="password" id="pin-input" class="pin-input" autocomplete="off" aria-label="PIN" placeholder="••••">
+            <button data-click="unlock" class="unlock-btn">
                 <i class="fa-solid fa-unlock"></i> Giriş
             </button>
         </div>
     </div>
 
-    <!-- Service Worker Registration -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('[SW] Registered:', reg.scope))
-                    .catch(err => console.log('[SW] Registration failed:', err));
-            });
-        }
-    </script>
+
 </body>
 
 </html>

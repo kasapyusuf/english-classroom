@@ -13,8 +13,8 @@ Object.assign(app.render, {
                 <div style="margin-bottom:1rem;">
                     <label style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.5rem; font-weight:600;">Manuel Süre (dakika)</label>
                     <div style="display:flex; gap:0.5rem;">
-                        <input type="number" id="manual-timer-input" min="1" max="60" placeholder="Dakika girin..." style="flex:1; padding:0.75rem; border:1px solid var(--border-color); border-radius:var(--radius-md); font-size:1rem; outline:none;" onkeypress="if(event.key === 'Enter') app.ui.startTimer(parseInt(this.value) * 60)">
-                        <button onclick="const val = document.getElementById('manual-timer-input').value; if(val) app.ui.startTimer(parseInt(val) * 60)" style="padding:0.75rem 1.25rem; background:var(--success); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer; white-space:nowrap; transition:var(--transition);" onmouseover="this.style.background='#059669'" onmouseout="this.style.background='var(--success)'">
+                        <input type="number" id="manual-timer-input" min="1" max="60" placeholder="Dakika girin..." style="flex:1; padding:0.75rem; border:1px solid var(--border-color); border-radius:var(--radius-md); font-size:1rem; outline:none;" data-keypress="startTimerOnEnter">
+                        <button data-click="startTimer" style="padding:0.75rem 1.25rem; background:var(--success); color:white; border:none; border-radius:var(--radius-md); font-weight:600; cursor:pointer; white-space:nowrap; transition:var(--transition);" data-mouseover="hoverPrimary" data-mouseout="resetPrimary">
                             <i class="fa-solid fa-play"></i> Başlat
                         </button>
                     </div>
@@ -23,8 +23,8 @@ Object.assign(app.render, {
                 <div id="timer-display" style="font-size:3.5rem; font-weight:800; text-align:center; margin:1.5rem 0; color:var(--primary); font-variant-numeric: tabular-nums;">00:00</div>
                 
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
-                    <button id="pause-timer-btn" onclick="app.ui.pauseTimer()" style="padding:0.8rem; border:none; background:var(--primary); color:white; border-radius:var(--radius-md); cursor:pointer; font-weight:600; transition:var(--transition); display:none;"><i class="fa-solid fa-pause"></i> Duraklat</button>
-                    <button id="reset-timer-btn" onclick="app.ui.resetTimer()" style="padding:0.8rem; border:none; background:#ef4444; color:white; border-radius:var(--radius-md); cursor:pointer; font-weight:600; transition:var(--transition); display:none;"><i class="fa-solid fa-rotate-left"></i> Sıfırla</button>
+                    <button id="pause-timer-btn" data-click="pauseTimer" style="padding:0.8rem; border:none; background:var(--primary); color:white; border-radius:var(--radius-md); cursor:pointer; font-weight:600; transition:var(--transition); display:none;"><i class="fa-solid fa-pause"></i> Duraklat</button>
+                    <button id="reset-timer-btn" data-click="resetTimer" style="padding:0.8rem; border:none; background:#ef4444; color:white; border-radius:var(--radius-md); cursor:pointer; font-weight:600; transition:var(--transition); display:none;"><i class="fa-solid fa-rotate-left"></i> Sıfırla</button>
                 </div>
             </div>
         `;
@@ -44,7 +44,7 @@ Object.assign(app.render, {
                     <label style="display:block; font-size:0.9rem; color:#6b7280; margin-bottom:0.5rem;">Takım Sayısı</label>
                     <input type="number" id="team-count" value="2" min="2" max="10" style="width:100%; padding:0.8rem; border:1px solid #d1d5db; border-radius:8px;">
                 </div>
-                <button onclick="app.render.generateTeams()" style="width:100%; padding:0.8rem; background:#8b5cf6; color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer; transition:background 0.2s;">
+                <button data-click="generateTeams" style="width:100%; padding:0.8rem; background:#8b5cf6; color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer; transition:background 0.2s;">
                     <i class="fa-solid fa-shuffle"></i> Takımları Oluştur
                 </button>
                 <div id="team-results" style="margin-top:1rem;"></div>
@@ -94,7 +94,7 @@ Object.assign(app.render, {
                     </div>
                 </div>
 
-                <button onclick="app.ui.openAttendanceModal()" style="width:100%; padding:0.9rem; background:var(--success); color:white; border:none; border-radius:12px; font-weight:600; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 6px -1px rgba(16, 185, 129, 0.2); display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+                <button data-click="openAttendanceModal" style="width:100%; padding:0.9rem; background:var(--success); color:white; border:none; border-radius:12px; font-weight:600; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 6px -1px rgba(16, 185, 129, 0.2); display:flex; align-items:center; justify-content:center; gap:0.5rem;">
                     <i class="fa-solid fa-pen-to-square"></i> Yoklama Al
                 </button>
             </div>
@@ -156,10 +156,10 @@ Object.assign(app.render, {
         list.innerHTML = `
             <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; padding:0 0.5rem;">
                 <span style="font-size:0.85rem; color:var(--text-light);">Öğrenci Listesi</span>
-                <span style="font-size:0.85rem; color:var(--primary); cursor:pointer;" onclick="document.querySelectorAll('.att-checkbox').forEach(c => c.checked = true)">Tümünü Seç</span>
+                <span style="font-size:0.85rem; color:var(--primary); cursor:pointer;" data-click="selectEveryone">Tümünü Seç</span>
             </div>
         ` + cls.students.map(s => `
-            <label style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem; background:#f8fafc; border-radius:8px; cursor:pointer; transition:background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'">
+            <label style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem; background:#f8fafc; border-radius:8px; cursor:pointer; transition:background 0.2s;" data-mouseover="hoverRow" data-mouseout="resetRow">
                 <input type="checkbox" class="att-checkbox" value="${s.id}" checked style="width:18px; height:18px; accent-color:var(--success); cursor:pointer;">
                 <span style="font-weight:500; color:var(--text-main);">${app.utils.escapeHtml(s.name)}</span>
             </label>
